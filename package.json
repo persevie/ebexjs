@@ -1,46 +1,40 @@
 {
     "name": "root",
     "private": true,
+    "packageManager": "pnpm@9.15.9",
     "lint-staged": {
-        "**/*.ts": [
+        "**/*.{ts,mjs}": [
             "prettier --write",
             "eslint --fix"
         ]
     },
     "scripts": {
-        "prepare": "husky install",
-        "build": "node scripts/build.js",
-        "test": "jest test"
+        "prepare": "husky",
+        "build": "node scripts/build.mjs",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint src test scripts benchmark examples",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "test": "node scripts/build.mjs && node test/types/check.mjs && node --expose-gc --unhandled-rejections=strict --test \"test/**/*.test.{ts,mjs}\"",
+        "test:benchmark": "node --test \"benchmark/*.test.mjs\"",
+        "bench": "node benchmark/run.mjs",
+        "bench:calibrate": "node benchmark/calibrate.mjs",
+        "release:check": "node scripts/release-check.mjs"
     },
-    "workspaces": [
-        "packages/*"
-    ],
-    "dependencies": {
-        "@rollup/plugin-terser": "^0.4.4",
-        "@types/jest": "^30.0.0",
+    "devDependencies": {
+        "@eslint/js": "9.38.0",
+        "@persevie/statemanjs": "2.0.0",
         "@types/node": "^24.9.2",
         "@typescript-eslint/eslint-plugin": "^8.46.2",
         "@typescript-eslint/parser": "^8.46.2",
         "esbuild": "^0.25.11",
         "eslint": "^9.38.0",
         "eslint-config-prettier": "^10.1.8",
-        "eslint-plugin-import": "^2.32.0",
         "eslint-plugin-prettier": "^5.5.4",
-        "eslint-plugin-react": "^7.37.5",
-        "eslint-plugin-react-hooks": "^7.0.1",
+        "globals": "^16.4.0",
         "husky": "^9.1.7",
-        "jest": "^30.2.0",
-        "jest-environment-jsdom": "^30.2.0",
         "lint-staged": "^16.2.6",
         "prettier": "^3.6.2",
-        "prettier-eslint": "^16.4.2",
-        "rollup": "^4.52.5",
-        "rollup-plugin-bundle-size": "^1.0.3",
-        "rollup-plugin-copy": "^3.5.0",
-        "rollup-plugin-dts": "^6.2.3",
-        "rollup-plugin-esbuild": "^6.2.1",
-        "ts-jest": "^29.4.5",
-        "ts-node": "^10.9.2",
         "typescript": "^5.9.3"
     }
 }

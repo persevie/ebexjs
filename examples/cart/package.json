@@ -1,0 +1,15 @@
+{
+    "name": "ebexjs-cart-example",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "start": "node cart.mts"
+    },
+    "engines": {
+        "node": ">=22.18"
+    },
+    "dependencies": {
+        "@persevie/ebexjs": "2.0.0",
+        "@persevie/statemanjs": "2.0.0"
+    }
+}

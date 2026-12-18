@@ -1,699 +1,326 @@
 <p align="center">
-<img height="60" alt="Statemanjs logo" src="./assets/ebexjs.png">
+<img height="60" alt="EBEXJS logo" src="./assets/ebexjs.png">
 </p>
 
-[![codecov](https://codecov.io/gh/persevie/ebexjs/branch/main/graph/badge.svg?token=XI61QMHGQ2)](https://codecov.io/gh/persevie/ebexjs)
+# EBEXJS
+
+A small typed event bus with predictable delivery. For every publication you
+know who receives it, in what order, and when delivery has finished.
 
 ```ts
-// Create an instance of EBEXJS
-const ebexjs = new EBEXJS();
+import { createEventBus } from "@persevie/ebexjs";
 
-enum EBEXEvents {
-    EVENT_1 = "event1",
-}
-
-type Event1CbData = {
-    name: string;
+type Events = {
+    "cart.added": { readonly sku: string; readonly quantity: number };
+    "cart.cleared": void;
 };
 
-// Register an event listener
-ebexjs.on<Event1CbData>({
-    event: EventKind.EVENT_1,
-    callback: (data) => console.log(`Hello ${data.name}`),
-    priority: 5,
-    needAwait: false,
+const bus = createEventBus<Events>();
+
+const stop = bus.on("cart.added", ({ sku, quantity }) => {
+    console.log(`${sku} × ${quantity}`);
 });
 
-// Emit an event
-ebexjs.emit<Event1CbData>(EventKind.EVENT_1, { name: "world" });
-// --> Hello world
+bus.emit("cart.added", { sku: "tea", quantity: 1 }); // logs "tea × 1"
+bus.emit("cart.cleared");
+stop();
 ```
 
-# Table of Contents
+- **Typed.** Event names and payloads come from one map; a wrong name or
+  payload does not compile.
+- **Predictable.** Higher priority runs first, equal priority runs in
+  registration order. `emit` returns after every listener has run;
+  `emitAsync` settles after every listener has settled.
+- **Errors are not lost.** One failing listener does not stop the others, and
+  the publisher receives every error in one `AggregateError`.
+- **Small.** 1.5 KB gzip, no dependencies, ESM and CommonJS.
 
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+## Why
 
-- [Introduction](#introduction)
-- [API](#api)
-- [Event Prioritization](#event-prioritization)
-  - [Middleware Support](#middleware-support)
-- [Async/Await Support](#asyncawait-support)
-- [When to use EBEXJS?](#when-to-use-ebexjs)
-- [Usage](#usage)
-- [Example: ToDo App](#example-todo-app)
-- [For contributors](#for-contributors)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
-# Introduction
-
-EBEXJS (**E**vent **B**us **Ex**ecutor) is a tiny, high-performance, flexible event bus designed for local application communication, event management, and decoupled interaction between components.
-
-**Key features**:
-
-- Priority-based Event Queue: EBEXJS includes a priority-based event queue. It ensures that events are processed based on their priority, with higher priority events processed before lower priority ones.
-- High performance: EBEXJS is designed with performance in mind. It uses a priority queue based binary heap data structure for event management, ensuring high-performance event processing and prioritization.
-- Concurrent and Sequential Processing: Events can be set to wait for previous events to complete (`needAwait` property) or to be processed concurrently, offering flexibility in event handling based on use-case requirements.
-- Clear API: EBEXJS has a clear and easy-to-use API.
-- TypeScript support: EBEXJS's code is written in TypeScript, providing type safety and clear type definitions for developers.
-- Middleware Integration: EBEXJS supports middleware execution at different stages of event processing - before, during, and after an event. This offers high flexibility in event management and customization.
-- Small size: EBEXJS has a tiny size of only less than 5KB, making it easy to include in your project without being too big.
-- Safety tooling: Input validation, listener diagnostics, and queue flushing APIs help keep long-running apps healthy without extra plumbing.
-
-# API
+With a typical emitter, one broken listener silently cancels the ones after it:
 
 ```ts
-/**
- * Registers an event listener.
- * @param registerParams - Parameters used to register an event listener.
- */
-on<T extends object>(
-    registerParams: EBEXJSRegisterParams<T>,
-): EBEXJSUnsubscribe;
+import { EventEmitter } from "node:events";
 
-/**
- * Unregisters an event.
- * @param event - The name of the event or an array of names.
- */
-off(event: string, callback?: EBEXJSEventCallback<GenericRecord>): void;
+const emitter = new EventEmitter();
+emitter.on("order.paid", () => {
+    throw new Error("analytics is down");
+});
+emitter.on("order.paid", () => console.log("receipt sent")); // never runs
 
-/**
- * Emits an event.
- * @param event - The name of the event.
- * @param data - Optional parameters to pass to the event handlers.
- */
-emit<T extends object>(
-    event: string,
-    data?: EBEXJSCallbackParams<T>,
-): Promise<void>;
-
-/**
- * Registers a callback for an event, then unregisters it after the first execution.
- * @param registerParams - Parameters for registering the callback.
- */
-once<T extends object>(
-    registerParams: EBEXJSRegisterParams<T>,
-): EBEXJSUnsubscribe;
-
-/**
- * Adds a middleware.
- * @param middleware - Middleware to add.
- */
-use<T extends object>(middleware: EBEXJSMiddleware<T>): EBEXJSUnsubscribe;
-
-/**
- * Returns the number of listeners for the given event (or all events when omitted).
- */
-listenerCount(event?: string): number;
-
-/**
- * Checks whether listeners exist for the given event (or any event when omitted).
- */
-hasListeners(event?: string): boolean;
-
-/**
- * Removes every listener and clears the internal queue.
- */
-clear(): void;
-```
-
-# Event Prioritization
-
-EBEXJS provides a mechanism for prioritizing event processing. Each event listener can be registered with a priority value. The event queue uses a priority queue internally to ensure higher priority events are processed first.
-
-Let's take a look:
-
-```ts
-const ebexjs = new EBEXJS();
-
-enum EBEXEvents {
-    ZERO = "zero",
-    ONE = "one",
-    PRIMARY = "primary",
-    MID = "mid",
-    MAIN = "main",
-    TWO = "two",
-    AFTER_ASYNC = "afterAsync",
+try {
+    emitter.emit("order.paid");
+} catch (error) {
+    console.log(error); // the analytics error; nothing about the receipt
 }
-
-ebexjs.use({
-    processing: (params) => {
-        console.log("---");
-        console.log(
-            `Emiting event - ${params.event} with priority - ${params.priority}`,
-        );
-    },
-    after: (params) => {
-        console.log(
-            `Emited event - ${params.event} with priority - ${params.priority}`,
-        );
-        console.log("---");
-    },
-});
-
-ebexjs.on({
-    event: EBEXEvents.ZERO,
-    callback: () => {},
-    needAwait: false,
-    priority: 0,
-});
-ebexjs.on({
-    event: EBEXEvents.ONE,
-    callback: () => {},
-    needAwait: false,
-    priority: 1,
-});
-ebexjs.on({
-    event: EBEXEvents.PRIMARY,
-    callback: () => {},
-    needAwait: false,
-    priority: 10,
-});
-ebexjs.on({
-    event: EBEXEvents.MID,
-    callback: async () => {
-        await new Promise((resolve) => {
-            setTimeout(() => {
-                console.log("after 1 second delay");
-                resolve(null);
-            }, 1000);
-        });
-    },
-    needAwait: true,
-    priority: 5,
-    middleware: {
-        after: (params) => {
-            console.log(`mid ev cb priority is - ${params.priority}`);
-        },
-    },
-});
-ebexjs.on({
-    event: EBEXEvents.MAIN,
-    callback: () => {},
-    needAwait: false,
-    priority: 100,
-});
-ebexjs.on({
-    event: EBEXEvents.TWO,
-    callback: () => {},
-    needAwait: false,
-    priority: 2,
-});
-ebexjs.on({
-    event: EBEXEvents.AFTER_ASYNC,
-    callback: () => {
-        console.log("after async");
-    },
-    needAwait: false,
-    priority: 1,
-});
-
-ebexjs.emit(EBEXEvents.ZERO, {}); // <-- will be emitted first due to an empty queue on emit.
-ebexjs.emit(EBEXEvents.ZERO, {});
-ebexjs.emit(EBEXEvents.ZERO, {});
-ebexjs.emit(EBEXEvents.ONE, {});
-ebexjs.emit(EBEXEvents.ONE, {});
-ebexjs.emit(EBEXEvents.ONE, {});
-ebexjs.emit(EBEXEvents.PRIMARY, {});
-ebexjs.emit(EBEXEvents.PRIMARY, {});
-ebexjs.emit(EBEXEvents.TWO, {});
-ebexjs.emit(EBEXEvents.MAIN, {});
-ebexjs.emit(EBEXEvents.MID, {});
-ebexjs.emit(EBEXEvents.AFTER_ASYNC, {});
-ebexjs.emit(EBEXEvents.MAIN, {});
-
-// --> output:
-// Emiting event - zero with priority - 0
-// Emited event - zero with priority - 0
-// ---
-// Emiting event - main with priority - 100
-// Emited event - main with priority - 100
-// ---
-// Emiting event - main with priority - 100
-// Emited event - main with priority - 100
-// ---
-// Emiting event - primary with priority - 10
-// Emited event - primary with priority - 10
-// ---
-// Emiting event - primary with priority - 10
-// Emited event - primary with priority - 10
-// ---
-// Emiting event - mid with priority - 5
-// after 1 second delay
-// mid ev cb priority is - 5
-// Emited event - mid with priority - 5
-// ---
-// Emiting event - two with priority - 2
-// Emited event - two with priority - 2
-// ---
-// Emiting event - one with priority - 1
-// Emited event - one with priority - 1
-// ---
-// Emiting event - one with priority - 1
-// Emited event - one with priority - 1
-// ---
-// Emiting event - afterAsync with priority - 1
-// after async
-// Emited event - afterAsync with priority - 1
-// ---
-// Emiting event - one with priority - 1
-// Emited event - one with priority - 1
-// ---
-// Emiting event - zero with priority - 0
-// Emited event - zero with priority - 0
-// ---
-// Emiting event - zero with priority - 0
-// Emited event - zero with priority - 0
-// ---
 ```
 
-## Middleware Support
+It does not wait for asynchronous listeners either: `emit` returns while they
+are still running, and their errors become unhandled rejections.
 
-There is 2 types of middleware:
+EBEXJS calls every listener, reports every error to the publisher, and with
+`emitAsync` tells it when the work is done.
 
-- Global Middleware: With the `use` method, global middlewares can be set that run for every event. This is ideal for functionalities like logging or analytics that need to be executed for multiple events.
-- Event-specific Middleware: In addition to global middlewares, specific middleware can be associated with individual events, providing fine-grained control over event processing.
+**Use it** when one fact has several independent consumers and the publisher
+should not know them: analytics, notifications, logs, plugins.
 
-Both types hase the same interface:
+**You do not need it** when:
+
+- one known function must run: call it;
+- consumers need only the current value: use a state store;
+- events must survive a restart or reach another process: use a message queue.
+
+## Install
+
+```bash
+npm install @persevie/ebexjs
+```
+
+Node.js 22.12 or newer, or a browser with `AbortSignal.any` (Chrome 116,
+Firefox 124, Safari 17.4). TypeScript users need `lib.dom` or `@types/node`
+for `AbortSignal`.
+
+## Events
+
+The type argument maps each event name to its payload. Use `void` for an event
+without data. Without the type argument the bus accepts no event names. Each
+call to `createEventBus` creates an independent bus.
 
 ```ts
-/**
- * Middleware interface with different stages of execution.
- */
-interface EBEXJSMiddleware<T extends object> {
-    before?: EBEXJSMiddlewareCallback<T>; // Executes before event processing.
-    processing?: EBEXJSMiddlewareCallback<T>; // Executes during event processing.
-    after?: EBEXJSMiddlewareCallback<T>; // Executes after event processing.
-}
+import { createEventBus, type EventBus } from "@persevie/ebexjs";
 
-/**
- * Middleware callback function type.
- * @param middlewareCallbackParams - The parameters for the middleware callback.
- */
-type EBEXJSMiddlewareCallback<T extends object> = (
-    middlewareCallbackParams: EBEXJSMiddlewareCallbackParams<T>,
-) => void | Promise<void>;
-
-/**
- * Parameters for middleware callback functions.
- * @param event - The name of the event.
- * @param data - Optional parameters to pass to the event handlers.
- * @param needAwait - Whether the callback needs to wait for previous events.
- * @param priority - The priority of the callback.
- */
-type EBEXJSMiddlewareCallbackParams<T extends object> = {
-    event: string;
-    data: EBEXJSCallbackParams<T>;
-} & EBEXJSCommonProperties;
-
-/**
- * Type definition for event callback parameters.
- */
-type EBEXJSCallbackParams<T extends object> = T & GenericRecord;
-
-/**
- * Type for a generic record.
- */
-type GenericRecord = Record<string, unknown>;
-
-/**
- * Common properties for event registration.
- */
-type EBEXJSCommonProperties = {
-    needAwait: boolean;
-    priority: number;
+type Events = {
+    "user.signedIn": { readonly id: string };
+    "user.signedOut": void;
 };
+
+// Pass the bus around by its type.
+function trackSessions(bus: EventBus<Events>): () => void {
+    const stopIn = bus.on("user.signedIn", ({ id }) => console.log("in", id));
+    const stopOut = bus.on("user.signedOut", () => console.log("out"));
+    return () => {
+        stopIn();
+        stopOut();
+    };
+}
+
+const bus = createEventBus<Events>();
+const untrack = trackSessions(bus);
+bus.emit("user.signedIn", { id: "u1" });
+bus.emit("user.signedOut");
+untrack();
 ```
 
-# Async/Await Support
+The payload is passed by reference, without a copy. Treat it as read-only.
 
-EBEXJS supports asynchronous operations, allowing you to decide if an event needs to wait for previous events to be completed before it's processed even if your callback is synchronous. It's useful in scenarios where the order of event processing matters.
+To act on every publication, wrap `emit`. Take the arguments as one list, so
+each name keeps its payload type:
 
-# When to use EBEXJS?
+```ts
+import { createEventBus } from "@persevie/ebexjs";
 
-EBEXJS is particularly useful when you want to build applications with a high degree of decoupling among components. It provides an effective way to handle communication between components without needing direct references to each other. This results in a more modular and maintainable application structure.
+type Events = { saved: { readonly id: number }; closed: void };
 
-Moreover, it's great for applications that require prioritized event handling and middleware functionality for added flexibility during event processing.
+const bus = createEventBus<Events>();
 
-# Usage
+function publish(...args: Parameters<typeof bus.emit>): void {
+    console.info("publish", args[0]);
+    bus.emit(...args);
+}
 
-1. **Instalation and Initialization**
-
-    ```bash
-    npm install @persevie/ebexjs
-    ```
-
-    ```typescript
-    const { EBEXJS } from "@persevie/ebexjs";
-
-    const ebexjs = new EBEXJS();
-    ```
-
-2. **Registering Event Handlers**
-
-    ```typescript
-    const unsubscribe = ebexjs.on({
-        event: "eventName",
-        callback: (data) => {
-            console.log("Event occurred with data:", data);
-        },
-        needAwait: false,
-        priority: 1,
-    });
-    ```
-
-    The returned function can be used to unsubscribe without remembering the original callback:
-
-    ```typescript
-    unsubscribe();
-    ```
-
-3. **Emitting Events**
-
-    ```typescript
-    ebexjs.emit("eventName", { key: "value" });
-    ```
-
-4. **Unregistering Event Handlers**
-
-    ```typescript
-    // Remove every listener for the event
-    ebexjs.off("eventName");
-
-    // Remove only the specified handler
-    ebexjs.off("eventName", callback);
-    ```
-
-5. **Using Middleware**
-    - **Global Middleware** (applies to all events)
-
-        ```typescript
-        ebexjs.use({
-            before: ({ event, data }) => {
-                console.log(`Before event ${event} with data:`, data);
-            },
-        });
-        ```
-
-    - **Event-specific Middleware**
-
-        ```typescript
-        ebexjs.on({
-            event: "eventName",
-            callback: (data) => {
-                /* ... */
-            },
-            middleware: {
-                processing: ({ event, data }) => {
-                    console.log(`Processing event ${event} with data:`, data);
-                },
-            },
-            needAwait: false,
-            priority: 1,
-        });
-        ```
-
-6. **Introspection & Maintenance**
-
-    ```typescript
-    ebexjs.listenerCount(); // total listeners across all events
-    ebexjs.listenerCount("eventName"); // listeners for a specific event
-    ebexjs.hasListeners(); // any listeners?
-    ebexjs.clear(); // drop all listeners and pending queue work
-    ```
-
-# Example: ToDo App
-
-A complete event-driven todo application demonstrating EBEXJS features is available: [**examples/todoapp.html**](examples/todoapp.html)
-
-```html
-<main class="app">
-    <h1>Tasks</h1>
-    <form id="todo-form" autocomplete="off">
-        <input
-            id="todo-input"
-            type="text"
-            placeholder="What needs to be done?"
-            aria-label="Add a new todo"
-        />
-        <button type="submit">Add</button>
-    </form>
-
-    <section class="toolbar">
-        <div class="filters" role="group" aria-label="Todo filters">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="active">Active</button>
-            <button class="filter-btn" data-filter="completed">
-                Completed
-            </button>
-        </div>
-        <div class="summary" id="summary">0 items · 0 completed</div>
-        <button id="clear-completed" class="ghost-btn" type="button">
-            Clear completed
-        </button>
-    </section>
-
-    <ul id="todo-list" aria-live="polite"></ul>
-    <div class="empty-state" id="empty-state">No tasks yet.</div>
-</main>
-
-<script type="module">
-    import { EBEXJS } from "../packages/ebexjs.mjs";
-
-    const bus = new EBEXJS();
-
-    const Events = Object.freeze({
-        ADD_TODO: "ADD_TODO",
-        TOGGLE_TODO: "TOGGLE_TODO",
-        DELETE_TODO: "DELETE_TODO",
-        CLEAR_COMPLETED: "CLEAR_COMPLETED",
-        FILTER_CHANGED: "FILTER_CHANGED",
-        STATE_UPDATED: "STATE_UPDATED",
-    });
-
-    const store = {
-        todos: [],
-        filter: "all",
-        nextId: 1,
-    };
-
-    const summaryEl = document.querySelector("#summary");
-    const form = document.querySelector("#todo-form");
-    const input = document.querySelector("#todo-input");
-    const todoList = document.querySelector("#todo-list");
-    const emptyStateEl = document.querySelector("#empty-state");
-    const clearCompletedBtn = document.querySelector("#clear-completed");
-    const filterButtons = Array.from(
-        document.querySelectorAll(".filter-btn[data-filter]"),
-    );
-
-    const createSnapshot = () => ({
-        todos: store.todos.map((todo) => ({ ...todo })),
-        filter: store.filter,
-        total: store.todos.length,
-        completed: store.todos.filter((todo) => todo.completed).length,
-    });
-
-    const broadcastState = async () => {
-        await bus.emit(Events.STATE_UPDATED, createSnapshot());
-    };
-
-    const withGuard = (handler) => async (payload) => {
-        try {
-            await handler(payload ?? {});
-        } catch (error) {
-            console.error("TodoApp handler error", error);
-        }
-    };
-
-    bus.on({
-        event: Events.ADD_TODO,
-        priority: 100,
-        needAwait: true,
-        callback: withGuard(async ({ text }) => {
-            const normalized = (text ?? "").trim();
-            if (normalized.length === 0) {
-                return;
-            }
-            store.todos.push({
-                id: store.nextId++,
-                text: normalized,
-                completed: false,
-                createdAt: Date.now(),
-            });
-            await broadcastState();
-        }),
-    });
-
-    bus.on({
-        event: Events.TOGGLE_TODO,
-        priority: 100,
-        needAwait: true,
-        callback: withGuard(async ({ id }) => {
-            const todo = store.todos.find((item) => item.id === Number(id));
-            if (!todo) {
-                return;
-            }
-            todo.completed = !todo.completed;
-            await broadcastState();
-        }),
-    });
-
-    bus.on({
-        event: Events.DELETE_TODO,
-        priority: 100,
-        needAwait: true,
-        callback: withGuard(async ({ id }) => {
-            const numericId = Number(id);
-            store.todos = store.todos.filter((todo) => todo.id !== numericId);
-            await broadcastState();
-        }),
-    });
-
-    bus.on({
-        event: Events.CLEAR_COMPLETED,
-        priority: 100,
-        needAwait: true,
-        callback: withGuard(async () => {
-            store.todos = store.todos.filter((todo) => !todo.completed);
-            await broadcastState();
-        }),
-    });
-
-    bus.on({
-        event: Events.FILTER_CHANGED,
-        priority: 100,
-        needAwait: true,
-        callback: withGuard(async ({ filter }) => {
-            if (!filter) {
-                return;
-            }
-            store.filter = filter;
-            await broadcastState();
-        }),
-    });
-
-    bus.on({
-        event: Events.STATE_UPDATED,
-        priority: 10,
-        needAwait: false,
-        callback: ({ todos, filter, total, completed }) => {
-            const filters = {
-                all: () => true,
-                active: (todo) => !todo.completed,
-                completed: (todo) => todo.completed,
-            };
-            const applyFilter = filters[filter] ?? filters.all;
-            const visibleTodos = todos.filter(applyFilter);
-
-            todoList.innerHTML = "";
-            if (visibleTodos.length === 0) {
-                emptyStateEl.hidden = false;
-            } else {
-                emptyStateEl.hidden = true;
-                const fragment = document.createDocumentFragment();
-                for (const todo of visibleTodos) {
-                    const item = document.createElement("li");
-                    item.classList.toggle("completed", todo.completed);
-                    const checkbox = document.createElement("input");
-                    checkbox.type = "checkbox";
-                    checkbox.checked = todo.completed;
-                    checkbox.dataset.id = String(todo.id);
-                    checkbox.setAttribute("aria-label", `Toggle ${todo.text}`);
-
-                    const text = document.createElement("span");
-                    text.className = "todo-text";
-                    text.textContent = todo.text;
-
-                    const removeBtn = document.createElement("button");
-                    removeBtn.type = "button";
-                    removeBtn.textContent = "Remove";
-                    removeBtn.dataset.id = String(todo.id);
-                    removeBtn.className = "filter-btn";
-
-                    item.append(checkbox, text, removeBtn);
-                    fragment.append(item);
-                }
-                todoList.append(fragment);
-            }
-
-            summaryEl.textContent = `${total} item${
-                total === 1 ? "" : "s"
-            } · ${completed} completed`;
-
-            for (const button of filterButtons) {
-                const isActive = button.dataset.filter === filter;
-                button.classList.toggle("active", isActive);
-                button.setAttribute(
-                    "aria-pressed",
-                    isActive ? "true" : "false",
-                );
-            }
-
-            clearCompletedBtn.disabled = completed === 0;
-        },
-    });
-
-    bus.use({
-        processing: ({ event }) => {
-            if (event === Events.STATE_UPDATED) {
-                return;
-            }
-            console.info(`[bus] processing ${event}`);
-        },
-    });
-
-    form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const text = input.value;
-        input.value = "";
-        void bus.emit(Events.ADD_TODO, { text });
-    });
-
-    input.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-            input.value = "";
-        }
-    });
-
-    todoList.addEventListener("click", (event) => {
-        const button = event.target.closest("button[data-id]");
-        if (!button) {
-            return;
-        }
-        const { id } = button.dataset;
-        void bus.emit(Events.DELETE_TODO, { id });
-    });
-
-    todoList.addEventListener("change", (event) => {
-        const checkbox = event.target.closest("input[type='checkbox']");
-        if (!checkbox) {
-            return;
-        }
-        const { id } = checkbox.dataset;
-        void bus.emit(Events.TOGGLE_TODO, { id });
-    });
-
-    clearCompletedBtn.addEventListener("click", () => {
-        void bus.emit(Events.CLEAR_COMPLETED);
-    });
-
-    for (const button of filterButtons) {
-        button.addEventListener("click", () => {
-            const { filter } = button.dataset;
-            void bus.emit(Events.FILTER_CHANGED, { filter });
-        });
-    }
-
-    void bus.emit(Events.STATE_UPDATED, createSnapshot());
-</script>
+bus.on("saved", ({ id }) => console.log(id));
+publish("saved", { id: 3 });
+publish("closed");
 ```
 
----
+## Subscriptions
 
-EBEXJS provides a streamlined, highly performant, and flexible way to manage application-wide events. By using priority queues, offering concurrent and sequential event processing, and allowing robust middleware integration, EBEXJS serves as an invaluable tool in a developer's toolkit. Whether you're building a small application or a large-scale project, EBEXJS ensures efficient communication and interaction between components while maintaining a modular and maintainable structure. Give EBEXJS a try and experience a modern approach to event-driven development.
+`on` subscribes until you remove it; `once` removes itself before its first
+call. Both return a function that unsubscribes; calling it again does nothing.
 
-# For contributors
+```ts
+import { createEventBus } from "@persevie/ebexjs";
 
-See [CONTRIBUTING.md](https://github.com/persevie/ebexjs/blob/main/CONTRIBUTING.md).
+const bus = createEventBus<{ tick: number }>();
+const order: string[] = [];
+
+bus.on("tick", () => order.push("default"));
+bus.on("tick", () => order.push("first"), { priority: 10 });
+bus.once("tick", () => order.push("once"));
+
+bus.emit("tick", 1);
+bus.emit("tick", 2);
+console.log(order); // ["first", "default", "once", "first", "default"]
+```
+
+Options:
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `priority` | `0` | A safe integer. Higher runs earlier; equal priority keeps registration order. |
+| `signal` | none | An `AbortSignal`. When it aborts, the subscription is removed. |
+
+```ts
+import { createEventBus } from "@persevie/ebexjs";
+
+const bus = createEventBus<{ resize: { width: number } }>();
+const controller = new AbortController();
+
+bus.on("resize", ({ width }) => console.log(width), {
+    signal: controller.signal,
+});
+bus.emit("resize", { width: 800 }); // logs 800
+controller.abort();
+bus.emit("resize", { width: 600 }); // no listeners
+console.log(bus.listenerCount("resize")); // 0
+```
+
+A listener added during a delivery is called from the next publication. A
+listener removed during a delivery is not called if it has not started yet;
+one that is already running finishes.
+
+## Synchronous and asynchronous events
+
+`emit` calls the listeners synchronously and returns when the last one has
+returned. A synchronous listener must not return a Promise: TypeScript rejects
+it, and at run time the bus reports it as an error.
+
+Name the events that have asynchronous listeners in the second type argument
+and publish them with `emitAsync`. It calls the listeners one after another,
+each after the previous one has settled, and its Promise settles after the
+last one.
+
+```ts
+import { createEventBus } from "@persevie/ebexjs";
+
+type Events = {
+    "invoice.sent": { readonly id: number };
+    "page.viewed": { readonly path: string };
+};
+
+const bus = createEventBus<Events, "invoice.sent">();
+const archived: number[] = [];
+
+bus.on("invoice.sent", async ({ id }) => {
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    archived.push(id);
+});
+bus.on("page.viewed", ({ path }) => console.log(path));
+
+await bus.emitAsync("invoice.sent", { id: 42 });
+console.log(archived); // [42]: the listener has finished
+bus.emit("page.viewed", { path: "/" });
+```
+
+Each publication is independent: two `emitAsync` calls for one event do not
+wait for each other. If you need publications to run one at a time, queue
+them in your code.
+
+## Errors
+
+Every listener runs even if an earlier one throws. After the last listener,
+`emit` throws and `emitAsync` rejects with an `AggregateError` whose `errors`
+hold the original errors in call order and whose message names the event.
+Persistent subscriptions stay in place.
+
+```ts
+import { createEventBus } from "@persevie/ebexjs";
+
+const bus = createEventBus<{ saved: { readonly id: number } }>();
+const saved: number[] = [];
+
+bus.on("saved", () => {
+    throw new Error("analytics is down");
+});
+bus.on("saved", ({ id }) => saved.push(id));
+
+try {
+    bus.emit("saved", { id: 7 });
+} catch (error) {
+    if (!(error instanceof AggregateError)) throw error;
+    console.log(error.message); // Event listeners failed: "saved"
+    console.log(error.errors.length); // 1
+}
+console.log(saved); // [7]: the second listener still ran
+```
+
+Invalid input is reported before anything changes: an event name that is
+empty or has outer whitespace, a listener that is not a function, or a wrong
+option. `emitAsync` reports it by rejecting, the other methods throw.
+
+A listener may publish another event. Synchronous delivery on one bus can nest
+64 levels deep. The next `emit` throws a `RangeError` to the listener that
+called it; if that listener does not catch it, outer publishers receive it
+inside their `AggregateError`, like any listener error.
+
+## With StatemanJS
+
+A store answers "what is the value now", a bus answers "what happened".
+[StatemanJS](https://github.com/persevie/statemanjs) is a state store; the two
+work well side by side, and neither depends on the other.
+
+Someone adds the same item to a cart three times. The screen needs the total,
+3. Analytics needs three additions, which the total cannot show.
+
+```ts
+import { createEventBus } from "@persevie/ebexjs";
+import { createState } from "@persevie/statemanjs";
+
+type Events = { "cart.added": { readonly quantity: number } };
+
+const cart = createState({ quantity: 0 }, { batch: true });
+const events = createEventBus<Events>();
+
+cart.subscribe(({ quantity }) => console.log("render", quantity));
+events.on("cart.added", ({ quantity }) => console.log("track", quantity));
+
+function addOne() {
+    let quantity = 0;
+    cart.update((draft) => {
+        quantity = ++draft.quantity;
+        if (quantity > 3) throw new RangeError("limit");
+    });
+    events.emit("cart.added", { quantity });
+}
+
+addOne();
+addOne();
+addOne();
+// track 1, track 2, track 3, then one "render 3"
+```
+
+Change the state first, then publish. If the update throws, the store rolls
+back and `emit` is never reached, so nobody hears about an addition that did
+not happen. If a listener fails, the item stays in the cart and the caller
+gets the error: retry that effect, not the whole command.
+
+A subscriber that arrives later gets no past events from the bus. It reads the
+current value from the store.
+
+The [cart example](examples/cart/cart.mts) adds rollback and error handling.
+
+## API
+
+`createEventBus<Events, AsyncEvents = never>()` returns a bus:
+
+| Method | Result |
+| --- | --- |
+| `on(name, listener, options?)` | Subscribes; returns a function that unsubscribes |
+| `once(name, listener, options?)` | The same, for one call |
+| `emit(name, data)` | Calls the listeners now; not for events in `AsyncEvents` |
+| `emitAsync(name, data)` | A Promise that settles after the last listener; for any event |
+| `clear(name?)` | Removes the subscriptions of one event or all of them |
+| `listenerCount(name?)` | Counts the subscriptions of one event or of the whole bus |
+
+Exported types: `EventBus<Events, AsyncEvents>`, `Listener<T>` and
+`SubscriptionOptions`.
+
+## More
+
+- [Changelog](CHANGELOG.md)
+- [Examples](examples)
+- [Contributing](CONTRIBUTING.md)
+
+## License
+
+[MIT](LICENSE)

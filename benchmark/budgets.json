@@ -1,0 +1,4879 @@
+{
+  "schema": 1,
+  "input": {
+    "timing": "06c92abcec5cc2e119444b734745629594cca9e278429bf6b388520d181fdcbf",
+    "resources": "3ba86c109a4ca45433333c543a2c623a9b2b9f727e9f3b195b6c2351c65601a1"
+  },
+  "environment": {
+    "node": "24.19.0",
+    "v8": "13.6.233.17-node.51",
+    "arch": "arm64",
+    "cpu": "Apple M2 Pro",
+    "kernel": "27.2.0",
+    "os": "Darwin Kernel Version 27.2.0: Thu Oct 15 00:00:57 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6020",
+    "logicalCpus": 12,
+    "zlib": "1.3.2.1-motley-3246f1b"
+  },
+  "repetitions": 5,
+  "timeUnit": "ns/complete operation",
+  "memoryUnit": "bytes above the same process empty stage",
+  "timing": [
+    {
+      "profile": "stable",
+      "mode": "sync",
+      "size": 0,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 22.257568359375,
+            "median": 23.35882568359375,
+            "max": 24.531005859375,
+            "values": [
+              23.96392822265625,
+              22.8043212890625,
+              23.35882568359375,
+              24.531005859375,
+              22.257568359375
+            ]
+          },
+          "ceiling": 139,
+          "allowedSpan": 115.64117431640625
+        },
+        "p50": {
+          "reference": {
+            "min": 83,
+            "median": 83,
+            "max": 83,
+            "values": [
+              83,
+              83,
+              83,
+              83,
+              83
+            ]
+          },
+          "ceiling": 416,
+          "allowedSpan": 333
+        },
+        "p95": {
+          "reference": {
+            "min": 167,
+            "median": 167,
+            "max": 167,
+            "values": [
+              167,
+              167,
+              167,
+              167,
+              167
+            ]
+          },
+          "ceiling": 1086,
+          "allowedSpan": 919
+        }
+      }
+    },
+    {
+      "profile": "mixed",
+      "mode": "sync",
+      "size": 0,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 23.60797119140625,
+            "median": 24.33758544921875,
+            "max": 25.906982421875,
+            "values": [
+              25.07269287109375,
+              23.60797119140625,
+              25.906982421875,
+              24.33758544921875,
+              23.984375
+            ]
+          },
+          "ceiling": 141,
+          "allowedSpan": 116.66241455078125
+        },
+        "p50": {
+          "reference": {
+            "min": 83,
+            "median": 83,
+            "max": 83,
+            "values": [
+              83,
+              83,
+              83,
+              83,
+              83
+            ]
+          },
+          "ceiling": 416,
+          "allowedSpan": 333
+        },
+        "p95": {
+          "reference": {
+            "min": 167,
+            "median": 167,
+            "max": 167,
+            "values": [
+              167,
+              167,
+              167,
+              167,
+              167
+            ]
+          },
+          "ceiling": 1086,
+          "allowedSpan": 919
+        }
+      }
+    },
+    {
+      "profile": "churn",
+      "mode": "sync",
+      "size": 0,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 28.058349609375,
+            "median": 28.3074951171875,
+            "max": 31.94915771484375,
+            "values": [
+              28.3074951171875,
+              28.1856689453125,
+              31.94915771484375,
+              30.36761474609375,
+              28.058349609375
+            ]
+          },
+          "ceiling": 149,
+          "allowedSpan": 120.6925048828125
+        },
+        "p50": {
+          "reference": {
+            "min": 84,
+            "median": 84,
+            "max": 125,
+            "values": [
+              84,
+              125,
+              84,
+              84,
+              84
+            ]
+          },
+          "ceiling": 418,
+          "allowedSpan": 334
+        },
+        "p95": {
+          "reference": {
+            "min": 167,
+            "median": 209,
+            "max": 209,
+            "values": [
+              167,
+              209,
+              209,
+              209,
+              209
+            ]
+          },
+          "ceiling": 1191,
+          "allowedSpan": 982
+        }
+      }
+    },
+    {
+      "profile": "once",
+      "mode": "sync",
+      "size": 0,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 24.9403076171875,
+            "median": 25.90667724609375,
+            "max": 27.00531005859375,
+            "values": [
+              26.4102783203125,
+              27.00531005859375,
+              25.89410400390625,
+              25.90667724609375,
+              24.9403076171875
+            ]
+          },
+          "ceiling": 144,
+          "allowedSpan": 118.09332275390625
+        },
+        "p50": {
+          "reference": {
+            "min": 83,
+            "median": 83,
+            "max": 84,
+            "values": [
+              84,
+              84,
+              83,
+              83,
+              83
+            ]
+          },
+          "ceiling": 416,
+          "allowedSpan": 333
+        },
+        "p95": {
+          "reference": {
+            "min": 167,
+            "median": 167,
+            "max": 167,
+            "values": [
+              167,
+              167,
+              167,
+              167,
+              167
+            ]
+          },
+          "ceiling": 1086,
+          "allowedSpan": 919
+        }
+      }
+    },
+    {
+      "profile": "register",
+      "mode": "sync",
+      "size": 0,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 19.8720703125,
+            "median": 20.512939453125,
+            "max": 21.7742919921875,
+            "values": [
+              21.7742919921875,
+              20.81036376953125,
+              20.512939453125,
+              20.4798583984375,
+              19.8720703125
+            ]
+          },
+          "ceiling": 134,
+          "allowedSpan": 113.487060546875
+        },
+        "p50": {
+          "reference": {
+            "min": 83,
+            "median": 83,
+            "max": 83,
+            "values": [
+              83,
+              83,
+              83,
+              83,
+              83
+            ]
+          },
+          "ceiling": 416,
+          "allowedSpan": 333
+        },
+        "p95": {
+          "reference": {
+            "min": 166,
+            "median": 167,
+            "max": 167,
+            "values": [
+              166,
+              167,
+              167,
+              167,
+              167
+            ]
+          },
+          "ceiling": 1086,
+          "allowedSpan": 919
+        }
+      }
+    },
+    {
+      "profile": "register-mixed",
+      "mode": "sync",
+      "size": 0,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 19.1497802734375,
+            "median": 20.2662353515625,
+            "max": 22.099853515625,
+            "values": [
+              20.49761962890625,
+              19.8974609375,
+              22.099853515625,
+              20.2662353515625,
+              19.1497802734375
+            ]
+          },
+          "ceiling": 133,
+          "allowedSpan": 112.7337646484375
+        },
+        "p50": {
+          "reference": {
+            "min": 83,
+            "median": 83,
+            "max": 83,
+            "values": [
+              83,
+              83,
+              83,
+              83,
+              83
+            ]
+          },
+          "ceiling": 416,
+          "allowedSpan": 333
+        },
+        "p95": {
+          "reference": {
+            "min": 167,
+            "median": 167,
+            "max": 250,
+            "values": [
+              167,
+              167,
+              167,
+              250,
+              167
+            ]
+          },
+          "ceiling": 1086,
+          "allowedSpan": 919
+        }
+      }
+    },
+    {
+      "profile": "stop",
+      "mode": "sync",
+      "size": 0,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 23.4398193359375,
+            "median": 26.621337890625,
+            "max": 35.65216064453125,
+            "values": [
+              23.4398193359375,
+              24.81573486328125,
+              28.4500732421875,
+              35.65216064453125,
+              26.621337890625
+            ]
+          },
+          "ceiling": 146,
+          "allowedSpan": 119.378662109375
+        },
+        "p50": {
+          "reference": {
+            "min": 83,
+            "median": 83,
+            "max": 83,
+            "values": [
+              83,
+              83,
+              83,
+              83,
+              83
+            ]
+          },
+          "ceiling": 416,
+          "allowedSpan": 333
+        },
+        "p95": {
+          "reference": {
+            "min": 167,
+            "median": 167,
+            "max": 167,
+            "values": [
+              167,
+              167,
+              167,
+              167,
+              167
+            ]
+          },
+          "ceiling": 1086,
+          "allowedSpan": 919
+        }
+      }
+    },
+    {
+      "profile": "clear",
+      "mode": "sync",
+      "size": 0,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 41.34881591796875,
+            "median": 42.4066162109375,
+            "max": 62.0777587890625,
+            "values": [
+              42.01739501953125,
+              42.4066162109375,
+              62.0777587890625,
+              55.81915283203125,
+              41.34881591796875
+            ]
+          },
+          "ceiling": 177,
+          "allowedSpan": 134.5933837890625
+        },
+        "p50": {
+          "reference": {
+            "min": 125,
+            "median": 125,
+            "max": 125,
+            "values": [
+              125,
+              125,
+              125,
+              125,
+              125
+            ]
+          },
+          "ceiling": 500,
+          "allowedSpan": 375
+        },
+        "p95": {
+          "reference": {
+            "min": 167,
+            "median": 167,
+            "max": 208,
+            "values": [
+              208,
+              208,
+              167,
+              167,
+              167
+            ]
+          },
+          "ceiling": 1086,
+          "allowedSpan": 919
+        }
+      }
+    },
+    {
+      "profile": "stable",
+      "mode": "async",
+      "size": 0,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 100.26788330078125,
+            "median": 100.91912841796875,
+            "max": 116.4398193359375,
+            "values": [
+              100.26788330078125,
+              105.93414306640625,
+              100.64447021484375,
+              100.91912841796875,
+              116.4398193359375
+            ]
+          },
+          "ceiling": 244,
+          "allowedSpan": 143.08087158203125
+        },
+        "p50": {
+          "reference": {
+            "min": 250,
+            "median": 250,
+            "max": 250,
+            "values": [
+              250,
+              250,
+              250,
+              250,
+              250
+            ]
+          },
+          "ceiling": 625,
+          "allowedSpan": 375
+        },
+        "p95": {
+          "reference": {
+            "min": 458,
+            "median": 500,
+            "max": 625,
+            "values": [
+              500,
+              541,
+              500,
+              625,
+              458
+            ]
+          },
+          "ceiling": 1918,
+          "allowedSpan": 1418
+        }
+      }
+    },
+    {
+      "profile": "mixed",
+      "mode": "async",
+      "size": 0,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 102.5950927734375,
+            "median": 108.47479248046875,
+            "max": 117.34527587890625,
+            "values": [
+              117.34527587890625,
+              108.47479248046875,
+              102.5950927734375,
+              108.67828369140625,
+              103.212890625
+            ]
+          },
+          "ceiling": 255,
+          "allowedSpan": 146.52520751953125
+        },
+        "p50": {
+          "reference": {
+            "min": 250,
+            "median": 250,
+            "max": 250,
+            "values": [
+              250,
+              250,
+              250,
+              250,
+              250
+            ]
+          },
+          "ceiling": 625,
+          "allowedSpan": 375
+        },
+        "p95": {
+          "reference": {
+            "min": 458,
+            "median": 500,
+            "max": 542,
+            "values": [
+              500,
+              458,
+              542,
+              458,
+              500
+            ]
+          },
+          "ceiling": 1918,
+          "allowedSpan": 1418
+        }
+      }
+    },
+    {
+      "profile": "stable",
+      "mode": "sync",
+      "size": 1,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 35.86053466796875,
+            "median": 37.74755859375,
+            "max": 43.7369384765625,
+            "values": [
+              37.74755859375,
+              39.05731201171875,
+              43.7369384765625,
+              36.59320068359375,
+              35.86053466796875
+            ]
+          },
+          "ceiling": 168,
+          "allowedSpan": 130.25244140625
+        },
+        "p50": {
+          "reference": {
+            "min": 125,
+            "median": 166,
+            "max": 167,
+            "values": [
+              125,
+              167,
+              125,
+              166,
+              167
+            ]
+          },
+          "ceiling": 582,
+          "allowedSpan": 416
+        },
+        "p95": {
+          "reference": {
+            "min": 333,
+            "median": 334,
+            "max": 375,
+            "values": [
+              333,
+              375,
+              334,
+              375,
+              333
+            ]
+          },
+          "ceiling": 1503,
+          "allowedSpan": 1169
+        }
+      }
+    },
+    {
+      "profile": "mixed",
+      "mode": "sync",
+      "size": 1,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 34.2152099609375,
+            "median": 38.106201171875,
+            "max": 38.688720703125,
+            "values": [
+              38.106201171875,
+              38.20550537109375,
+              38.688720703125,
+              35.5528564453125,
+              34.2152099609375
+            ]
+          },
+          "ceiling": 169,
+          "allowedSpan": 130.893798828125
+        },
+        "p50": {
+          "reference": {
+            "min": 125,
+            "median": 125,
+            "max": 166,
+            "values": [
+              125,
+              125,
+              125,
+              166,
+              166
+            ]
+          },
+          "ceiling": 500,
+          "allowedSpan": 375
+        },
+        "p95": {
+          "reference": {
+            "min": 291,
+            "median": 292,
+            "max": 333,
+            "values": [
+              333,
+              292,
+              292,
+              333,
+              291
+            ]
+          },
+          "ceiling": 1398,
+          "allowedSpan": 1106
+        }
+      }
+    },
+    {
+      "profile": "churn",
+      "mode": "sync",
+      "size": 1,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 78.229248046875,
+            "median": 79.1728515625,
+            "max": 81.96014404296875,
+            "values": [
+              81.55328369140625,
+              78.229248046875,
+              79.1728515625,
+              81.96014404296875,
+              78.48095703125
+            ]
+          },
+          "ceiling": 251,
+          "allowedSpan": 171.8271484375
+        },
+        "p50": {
+          "reference": {
+            "min": 208,
+            "median": 208,
+            "max": 208,
+            "values": [
+              208,
+              208,
+              208,
+              208,
+              208
+            ]
+          },
+          "ceiling": 666,
+          "allowedSpan": 458
+        },
+        "p95": {
+          "reference": {
+            "min": 375,
+            "median": 417,
+            "max": 417,
+            "values": [
+              417,
+              375,
+              417,
+              416,
+              417
+            ]
+          },
+          "ceiling": 1711,
+          "allowedSpan": 1294
+        }
+      }
+    },
+    {
+      "profile": "once",
+      "mode": "sync",
+      "size": 1,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 93.84912109375,
+            "median": 100.9495849609375,
+            "max": 105.36688232421875,
+            "values": [
+              105.36688232421875,
+              95.78192138671875,
+              104.904052734375,
+              100.9495849609375,
+              93.84912109375
+            ]
+          },
+          "ceiling": 352,
+          "allowedSpan": 251.0504150390625
+        },
+        "p50": {
+          "reference": {
+            "min": 167,
+            "median": 167,
+            "max": 208,
+            "values": [
+              167,
+              208,
+              167,
+              167,
+              208
+            ]
+          },
+          "ceiling": 626,
+          "allowedSpan": 459
+        },
+        "p95": {
+          "reference": {
+            "min": 375,
+            "median": 417,
+            "max": 417,
+            "values": [
+              417,
+              417,
+              416,
+              417,
+              375
+            ]
+          },
+          "ceiling": 1836,
+          "allowedSpan": 1419
+        }
+      }
+    },
+    {
+      "profile": "register",
+      "mode": "sync",
+      "size": 1,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 28.91290283203125,
+            "median": 30.0267333984375,
+            "max": 31.38470458984375,
+            "values": [
+              28.91290283203125,
+              31.38470458984375,
+              30.947509765625,
+              30.0267333984375,
+              29.65545654296875
+            ]
+          },
+          "ceiling": 210,
+          "allowedSpan": 179.9732666015625
+        },
+        "p50": {
+          "reference": {
+            "min": 84,
+            "median": 84,
+            "max": 84,
+            "values": [
+              84,
+              84,
+              84,
+              84,
+              84
+            ]
+          },
+          "ceiling": 460,
+          "allowedSpan": 376
+        },
+        "p95": {
+          "reference": {
+            "min": 167,
+            "median": 167,
+            "max": 208,
+            "values": [
+              167,
+              208,
+              167,
+              167,
+              167
+            ]
+          },
+          "ceiling": 1211,
+          "allowedSpan": 1044
+        }
+      }
+    },
+    {
+      "profile": "register-mixed",
+      "mode": "sync",
+      "size": 1,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 37.2034912109375,
+            "median": 40.2169189453125,
+            "max": 45.46875,
+            "values": [
+              45.46875,
+              37.2034912109375,
+              38.2818603515625,
+              40.2169189453125,
+              41.15045166015625
+            ]
+          },
+          "ceiling": 230,
+          "allowedSpan": 189.7830810546875
+        },
+        "p50": {
+          "reference": {
+            "min": 84,
+            "median": 125,
+            "max": 125,
+            "values": [
+              84,
+              125,
+              125,
+              125,
+              125
+            ]
+          },
+          "ceiling": 542,
+          "allowedSpan": 417
+        },
+        "p95": {
+          "reference": {
+            "min": 209,
+            "median": 209,
+            "max": 209,
+            "values": [
+              209,
+              209,
+              209,
+              209,
+              209
+            ]
+          },
+          "ceiling": 1316,
+          "allowedSpan": 1107
+        }
+      }
+    },
+    {
+      "profile": "stop",
+      "mode": "sync",
+      "size": 1,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 82.661865234375,
+            "median": 83.758056640625,
+            "max": 95.18951416015625,
+            "values": [
+              83.47308349609375,
+              88.15264892578125,
+              82.661865234375,
+              95.18951416015625,
+              83.758056640625
+            ]
+          },
+          "ceiling": 317,
+          "allowedSpan": 233.241943359375
+        },
+        "p50": {
+          "reference": {
+            "min": 84,
+            "median": 125,
+            "max": 125,
+            "values": [
+              125,
+              125,
+              125,
+              125,
+              84
+            ]
+          },
+          "ceiling": 542,
+          "allowedSpan": 417
+        },
+        "p95": {
+          "reference": {
+            "min": 291,
+            "median": 292,
+            "max": 333,
+            "values": [
+              292,
+              292,
+              291,
+              333,
+              291
+            ]
+          },
+          "ceiling": 1523,
+          "allowedSpan": 1231
+        }
+      }
+    },
+    {
+      "profile": "clear",
+      "mode": "sync",
+      "size": 1,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 36.23455810546875,
+            "median": 43.91973876953125,
+            "max": 51.85955810546875,
+            "values": [
+              36.23455810546875,
+              43.91973876953125,
+              50.753173828125,
+              51.85955810546875,
+              43.67303466796875
+            ]
+          },
+          "ceiling": 238,
+          "allowedSpan": 194.08026123046875
+        },
+        "p50": {
+          "reference": {
+            "min": 125,
+            "median": 125,
+            "max": 125,
+            "values": [
+              125,
+              125,
+              125,
+              125,
+              125
+            ]
+          },
+          "ceiling": 542,
+          "allowedSpan": 417
+        },
+        "p95": {
+          "reference": {
+            "min": 167,
+            "median": 208,
+            "max": 208,
+            "values": [
+              167,
+              167,
+              208,
+              208,
+              208
+            ]
+          },
+          "ceiling": 1313,
+          "allowedSpan": 1105
+        }
+      }
+    },
+    {
+      "profile": "stable",
+      "mode": "async",
+      "size": 1,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 137.54010009765625,
+            "median": 139.16766357421875,
+            "max": 146.110595703125,
+            "values": [
+              138.52435302734375,
+              137.54010009765625,
+              139.16766357421875,
+              140.40625,
+              146.110595703125
+            ]
+          },
+          "ceiling": 301,
+          "allowedSpan": 161.83233642578125
+        },
+        "p50": {
+          "reference": {
+            "min": 334,
+            "median": 334,
+            "max": 416,
+            "values": [
+              334,
+              416,
+              334,
+              334,
+              375
+            ]
+          },
+          "ceiling": 751,
+          "allowedSpan": 417
+        },
+        "p95": {
+          "reference": {
+            "min": 584,
+            "median": 625,
+            "max": 708,
+            "values": [
+              625,
+              708,
+              584,
+              667,
+              625
+            ]
+          },
+          "ceiling": 2231,
+          "allowedSpan": 1606
+        }
+      }
+    },
+    {
+      "profile": "mixed",
+      "mode": "async",
+      "size": 1,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 139.1219482421875,
+            "median": 140.85137939453125,
+            "max": 146.67523193359375,
+            "values": [
+              146.67523193359375,
+              140.85137939453125,
+              139.1219482421875,
+              142.52972412109375,
+              140.810546875
+            ]
+          },
+          "ceiling": 304,
+          "allowedSpan": 163.14862060546875
+        },
+        "p50": {
+          "reference": {
+            "min": 334,
+            "median": 334,
+            "max": 375,
+            "values": [
+              334,
+              375,
+              375,
+              334,
+              334
+            ]
+          },
+          "ceiling": 751,
+          "allowedSpan": 417
+        },
+        "p95": {
+          "reference": {
+            "min": 541,
+            "median": 583,
+            "max": 667,
+            "values": [
+              541,
+              667,
+              625,
+              583,
+              542
+            ]
+          },
+          "ceiling": 2126,
+          "allowedSpan": 1543
+        }
+      }
+    },
+    {
+      "profile": "nested",
+      "mode": "sync",
+      "size": 1,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 49.56060791015625,
+            "median": 51.4296875,
+            "max": 54.68994140625,
+            "values": [
+              51.4296875,
+              49.56060791015625,
+              53.8253173828125,
+              54.68994140625,
+              51.2568359375
+            ]
+          },
+          "ceiling": 195,
+          "allowedSpan": 143.5703125
+        },
+        "p50": {
+          "reference": {
+            "min": 167,
+            "median": 167,
+            "max": 167,
+            "values": [
+              167,
+              167,
+              167,
+              167,
+              167
+            ]
+          },
+          "ceiling": 584,
+          "allowedSpan": 417
+        },
+        "p95": {
+          "reference": {
+            "min": 291,
+            "median": 291,
+            "max": 333,
+            "values": [
+              333,
+              291,
+              291,
+              291,
+              291
+            ]
+          },
+          "ceiling": 1396,
+          "allowedSpan": 1105
+        }
+      }
+    },
+    {
+      "profile": "errors",
+      "mode": "sync",
+      "size": 1,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 1888.5090942382812,
+            "median": 1932.8587036132812,
+            "max": 1945.1039428710938,
+            "values": [
+              1935.6077880859375,
+              1945.1039428710938,
+              1888.5090942382812,
+              1932.8587036132812,
+              1905.8126831054688
+            ]
+          },
+          "ceiling": 3958,
+          "allowedSpan": 2025.1412963867188
+        },
+        "p50": {
+          "reference": {
+            "min": 3458,
+            "median": 3459,
+            "max": 3500,
+            "values": [
+              3500,
+              3500,
+              3459,
+              3458,
+              3459
+            ]
+          },
+          "ceiling": 7168,
+          "allowedSpan": 3709
+        },
+        "p95": {
+          "reference": {
+            "min": 4625,
+            "median": 4667,
+            "max": 5083,
+            "values": [
+              4667,
+              4666,
+              5083,
+              4625,
+              4750
+            ]
+          },
+          "ceiling": 12336,
+          "allowedSpan": 7669
+        }
+      }
+    },
+    {
+      "profile": "errors",
+      "mode": "async",
+      "size": 1,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 2510.9506225585938,
+            "median": 2536.933837890625,
+            "max": 2585.0906372070312,
+            "values": [
+              2510.9506225585938,
+              2585.0906372070312,
+              2536.933837890625,
+              2535.9472045898438,
+              2545.0592651367188
+            ]
+          },
+          "ceiling": 5166,
+          "allowedSpan": 2629.066162109375
+        },
+        "p50": {
+          "reference": {
+            "min": 3667,
+            "median": 3750,
+            "max": 3792,
+            "values": [
+              3667,
+              3791,
+              3750,
+              3792,
+              3708
+            ]
+          },
+          "ceiling": 7750,
+          "allowedSpan": 4000
+        },
+        "p95": {
+          "reference": {
+            "min": 5542,
+            "median": 5833,
+            "max": 6167,
+            "values": [
+              5542,
+              5833,
+              5750,
+              6167,
+              6125
+            ]
+          },
+          "ceiling": 15251,
+          "allowedSpan": 9418
+        }
+      }
+    },
+    {
+      "profile": "stable",
+      "mode": "sync",
+      "size": 8,
+      "protocol": {
+        "batch": {
+          "count": 910,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 55.6375,
+            "median": 58.4706043956044,
+            "max": 59.76710164835165,
+            "values": [
+              56.98255494505494,
+              58.55934065934066,
+              55.6375,
+              58.4706043956044,
+              59.76710164835165
+            ]
+          },
+          "ceiling": 209,
+          "allowedSpan": 150.5293956043956
+        },
+        "p50": {
+          "reference": {
+            "min": 250,
+            "median": 291,
+            "max": 292,
+            "values": [
+              291,
+              292,
+              291,
+              250,
+              291
+            ]
+          },
+          "ceiling": 832,
+          "allowedSpan": 541
+        },
+        "p95": {
+          "reference": {
+            "min": 375,
+            "median": 375,
+            "max": 458,
+            "values": [
+              375,
+              458,
+              375,
+              375,
+              375
+            ]
+          },
+          "ceiling": 1606,
+          "allowedSpan": 1231
+        }
+      }
+    },
+    {
+      "profile": "mixed",
+      "mode": "sync",
+      "size": 8,
+      "protocol": {
+        "batch": {
+          "count": 910,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 58.11868131868132,
+            "median": 58.87967032967033,
+            "max": 60.07884615384615,
+            "values": [
+              59.37809065934066,
+              58.11868131868132,
+              60.07884615384615,
+              58.87967032967033,
+              58.70240384615385
+            ]
+          },
+          "ceiling": 210,
+          "allowedSpan": 151.12032967032968
+        },
+        "p50": {
+          "reference": {
+            "min": 250,
+            "median": 291,
+            "max": 292,
+            "values": [
+              292,
+              250,
+              291,
+              291,
+              292
+            ]
+          },
+          "ceiling": 832,
+          "allowedSpan": 541
+        },
+        "p95": {
+          "reference": {
+            "min": 375,
+            "median": 416,
+            "max": 458,
+            "values": [
+              458,
+              375,
+              417,
+              416,
+              416
+            ]
+          },
+          "ceiling": 1708,
+          "allowedSpan": 1292
+        }
+      }
+    },
+    {
+      "profile": "churn",
+      "mode": "sync",
+      "size": 8,
+      "protocol": {
+        "batch": {
+          "count": 910,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 158.0528846153846,
+            "median": 158.69093406593407,
+            "max": 165.67664835164834,
+            "values": [
+              158.3018543956044,
+              161.35817307692307,
+              165.67664835164834,
+              158.69093406593407,
+              158.0528846153846
+            ]
+          },
+          "ceiling": 410,
+          "allowedSpan": 251.30906593406593
+        },
+        "p50": {
+          "reference": {
+            "min": 333,
+            "median": 334,
+            "max": 375,
+            "values": [
+              333,
+              334,
+              334,
+              375,
+              334
+            ]
+          },
+          "ceiling": 918,
+          "allowedSpan": 584
+        },
+        "p95": {
+          "reference": {
+            "min": 459,
+            "median": 542,
+            "max": 542,
+            "values": [
+              541,
+              542,
+              542,
+              542,
+              459
+            ]
+          },
+          "ceiling": 2023,
+          "allowedSpan": 1481
+        }
+      }
+    },
+    {
+      "profile": "once",
+      "mode": "sync",
+      "size": 8,
+      "protocol": {
+        "batch": {
+          "count": 910,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 201.4279532967033,
+            "median": 222.25,
+            "max": 225.50940934065935,
+            "values": [
+              222.22706043956043,
+              222.25,
+              201.4279532967033,
+              225.50940934065935,
+              222.30721153846153
+            ]
+          },
+          "ceiling": 697,
+          "allowedSpan": 474.75
+        },
+        "p50": {
+          "reference": {
+            "min": 417,
+            "median": 417,
+            "max": 458,
+            "values": [
+              417,
+              417,
+              417,
+              458,
+              417
+            ]
+          },
+          "ceiling": 1292,
+          "allowedSpan": 875
+        },
+        "p95": {
+          "reference": {
+            "min": 583,
+            "median": 625,
+            "max": 667,
+            "values": [
+              583,
+              625,
+              625,
+              667,
+              625
+            ]
+          },
+          "ceiling": 2480,
+          "allowedSpan": 1855
+        }
+      }
+    },
+    {
+      "profile": "register",
+      "mode": "sync",
+      "size": 8,
+      "protocol": {
+        "batch": {
+          "count": 910,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 121.71476648351648,
+            "median": 126.86600274725275,
+            "max": 170.18667582417584,
+            "values": [
+              126.86600274725275,
+              170.18667582417584,
+              121.71476648351648,
+              136.9132554945055,
+              123.06243131868132
+            ]
+          },
+          "ceiling": 506,
+          "allowedSpan": 379.13399725274724
+        },
+        "p50": {
+          "reference": {
+            "min": 209,
+            "median": 250,
+            "max": 250,
+            "values": [
+              250,
+              209,
+              250,
+              250,
+              250
+            ]
+          },
+          "ceiling": 958,
+          "allowedSpan": 708
+        },
+        "p95": {
+          "reference": {
+            "min": 333,
+            "median": 333,
+            "max": 334,
+            "values": [
+              334,
+              333,
+              333,
+              333,
+              333
+            ]
+          },
+          "ceiling": 1750,
+          "allowedSpan": 1417
+        }
+      }
+    },
+    {
+      "profile": "register-mixed",
+      "mode": "sync",
+      "size": 8,
+      "protocol": {
+        "batch": {
+          "count": 910,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 194.5283653846154,
+            "median": 213.63317307692307,
+            "max": 214.31153846153848,
+            "values": [
+              194.5283653846154,
+              213.32973901098902,
+              213.63317307692307,
+              214.31153846153848,
+              213.9938186813187
+            ]
+          },
+          "ceiling": 680,
+          "allowedSpan": 466.3668269230769
+        },
+        "p50": {
+          "reference": {
+            "min": 417,
+            "median": 458,
+            "max": 459,
+            "values": [
+              417,
+              458,
+              459,
+              458,
+              459
+            ]
+          },
+          "ceiling": 1374,
+          "allowedSpan": 916
+        },
+        "p95": {
+          "reference": {
+            "min": 625,
+            "median": 625,
+            "max": 666,
+            "values": [
+              625,
+              625,
+              625,
+              625,
+              666
+            ]
+          },
+          "ceiling": 2480,
+          "allowedSpan": 1855
+        }
+      }
+    },
+    {
+      "profile": "stop",
+      "mode": "sync",
+      "size": 8,
+      "protocol": {
+        "batch": {
+          "count": 910,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 176.35927197802198,
+            "median": 186.6500686813187,
+            "max": 196.87225274725276,
+            "values": [
+              186.6500686813187,
+              196.87225274725276,
+              176.35927197802198,
+              191.6438186813187,
+              184.4809065934066
+            ]
+          },
+          "ceiling": 626,
+          "allowedSpan": 439.34993131868134
+        },
+        "p50": {
+          "reference": {
+            "min": 291,
+            "median": 291,
+            "max": 291,
+            "values": [
+              291,
+              291,
+              291,
+              291,
+              291
+            ]
+          },
+          "ceiling": 1040,
+          "allowedSpan": 749
+        },
+        "p95": {
+          "reference": {
+            "min": 375,
+            "median": 416,
+            "max": 417,
+            "values": [
+              375,
+              416,
+              417,
+              416,
+              416
+            ]
+          },
+          "ceiling": 1957,
+          "allowedSpan": 1541
+        }
+      }
+    },
+    {
+      "profile": "clear",
+      "mode": "sync",
+      "size": 8,
+      "protocol": {
+        "batch": {
+          "count": 910,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 37.94649725274725,
+            "median": 39.176991758241755,
+            "max": 40.54491758241758,
+            "values": [
+              39.30576923076923,
+              40.54491758241758,
+              37.94649725274725,
+              39.176991758241755,
+              38.91648351648352
+            ]
+          },
+          "ceiling": 331,
+          "allowedSpan": 291.82300824175826
+        },
+        "p50": {
+          "reference": {
+            "min": 84,
+            "median": 125,
+            "max": 125,
+            "values": [
+              125,
+              125,
+              84,
+              125,
+              125
+            ]
+          },
+          "ceiling": 708,
+          "allowedSpan": 583
+        },
+        "p95": {
+          "reference": {
+            "min": 167,
+            "median": 208,
+            "max": 208,
+            "values": [
+              208,
+              208,
+              167,
+              167,
+              208
+            ]
+          },
+          "ceiling": 1437,
+          "allowedSpan": 1229
+        }
+      }
+    },
+    {
+      "profile": "stable",
+      "mode": "async",
+      "size": 8,
+      "protocol": {
+        "batch": {
+          "count": 910,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 606.7822802197802,
+            "median": 616.1945054945055,
+            "max": 634.8442307692308,
+            "values": [
+              632.8697115384615,
+              611.7157967032967,
+              634.8442307692308,
+              606.7822802197802,
+              616.1945054945055
+            ]
+          },
+          "ceiling": 1017,
+          "allowedSpan": 400.8054945054945
+        },
+        "p50": {
+          "reference": {
+            "min": 709,
+            "median": 709,
+            "max": 750,
+            "values": [
+              709,
+              709,
+              709,
+              750,
+              709
+            ]
+          },
+          "ceiling": 1314,
+          "allowedSpan": 605
+        },
+        "p95": {
+          "reference": {
+            "min": 1042,
+            "median": 1083,
+            "max": 1291,
+            "values": [
+              1291,
+              1042,
+              1042,
+              1208,
+              1083
+            ]
+          },
+          "ceiling": 3376,
+          "allowedSpan": 2293
+        }
+      }
+    },
+    {
+      "profile": "mixed",
+      "mode": "async",
+      "size": 8,
+      "protocol": {
+        "batch": {
+          "count": 910,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 606.229945054945,
+            "median": 615.8824862637363,
+            "max": 630.8208791208791,
+            "values": [
+              609.4693681318681,
+              606.229945054945,
+              615.8824862637363,
+              630.8208791208791,
+              622.4130494505495
+            ]
+          },
+          "ceiling": 1016,
+          "allowedSpan": 400.11751373626373
+        },
+        "p50": {
+          "reference": {
+            "min": 750,
+            "median": 750,
+            "max": 750,
+            "values": [
+              750,
+              750,
+              750,
+              750,
+              750
+            ]
+          },
+          "ceiling": 1375,
+          "allowedSpan": 625
+        },
+        "p95": {
+          "reference": {
+            "min": 1084,
+            "median": 1166,
+            "max": 1208,
+            "values": [
+              1125,
+              1166,
+              1208,
+              1208,
+              1084
+            ]
+          },
+          "ceiling": 3583,
+          "allowedSpan": 2417
+        }
+      }
+    },
+    {
+      "profile": "nested",
+      "mode": "sync",
+      "size": 8,
+      "protocol": {
+        "batch": {
+          "count": 744,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 95.58056115591398,
+            "median": 98.65364583333333,
+            "max": 99.62684811827957,
+            "values": [
+              98.9758064516129,
+              97.69480846774194,
+              95.58056115591398,
+              99.62684811827957,
+              98.65364583333333
+            ]
+          },
+          "ceiling": 290,
+          "allowedSpan": 191.34635416666669
+        },
+        "p50": {
+          "reference": {
+            "min": 292,
+            "median": 292,
+            "max": 333,
+            "values": [
+              292,
+              292,
+              333,
+              333,
+              292
+            ]
+          },
+          "ceiling": 834,
+          "allowedSpan": 542
+        },
+        "p95": {
+          "reference": {
+            "min": 458,
+            "median": 459,
+            "max": 500,
+            "values": [
+              500,
+              458,
+              459,
+              459,
+              458
+            ]
+          },
+          "ceiling": 1816,
+          "allowedSpan": 1357
+        }
+      }
+    },
+    {
+      "profile": "errors",
+      "mode": "sync",
+      "size": 8,
+      "protocol": {
+        "batch": {
+          "count": 910,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 2189.071085164835,
+            "median": 2212.116620879121,
+            "max": 2226.4621565934067,
+            "values": [
+              2226.4621565934067,
+              2193.873076923077,
+              2189.071085164835,
+              2212.116620879121,
+              2224.45625
+            ]
+          },
+          "ceiling": 4517,
+          "allowedSpan": 2304.883379120879
+        },
+        "p50": {
+          "reference": {
+            "min": 3250,
+            "median": 3250,
+            "max": 3292,
+            "values": [
+              3292,
+              3250,
+              3250,
+              3250,
+              3291
+            ]
+          },
+          "ceiling": 6750,
+          "allowedSpan": 3500
+        },
+        "p95": {
+          "reference": {
+            "min": 4333,
+            "median": 4375,
+            "max": 4459,
+            "values": [
+              4459,
+              4333,
+              4334,
+              4375,
+              4417
+            ]
+          },
+          "ceiling": 11606,
+          "allowedSpan": 7231
+        }
+      }
+    },
+    {
+      "profile": "errors",
+      "mode": "async",
+      "size": 8,
+      "protocol": {
+        "batch": {
+          "count": 910,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 2476.948901098901,
+            "median": 2490.336057692308,
+            "max": 2508.5595467032967,
+            "values": [
+              2499.0956043956044,
+              2488.839423076923,
+              2476.948901098901,
+              2508.5595467032967,
+              2490.336057692308
+            ]
+          },
+          "ceiling": 5073,
+          "allowedSpan": 2582.663942307692
+        },
+        "p50": {
+          "reference": {
+            "min": 3792,
+            "median": 3833,
+            "max": 3875,
+            "values": [
+              3875,
+              3833,
+              3792,
+              3792,
+              3834
+            ]
+          },
+          "ceiling": 7916,
+          "allowedSpan": 4083
+        },
+        "p95": {
+          "reference": {
+            "min": 5541,
+            "median": 6083,
+            "max": 6417,
+            "values": [
+              6083,
+              6417,
+              5541,
+              6166,
+              6083
+            ]
+          },
+          "ceiling": 15876,
+          "allowedSpan": 9793
+        }
+      }
+    },
+    {
+      "profile": "blocked-mutation",
+      "mode": "async",
+      "size": 8,
+      "protocol": {
+        "batch": {
+          "count": 910,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 722.7820741758242,
+            "median": 743.0489010989011,
+            "max": 782.2973901098901,
+            "values": [
+              778.789010989011,
+              730.3372939560439,
+              782.2973901098901,
+              743.0489010989011,
+              722.7820741758242
+            ]
+          },
+          "ceiling": 1579,
+          "allowedSpan": 835.9510989010989
+        },
+        "p50": {
+          "reference": {
+            "min": 916,
+            "median": 917,
+            "max": 958,
+            "values": [
+              958,
+              917,
+              917,
+              917,
+              916
+            ]
+          },
+          "ceiling": 2084,
+          "allowedSpan": 1167
+        },
+        "p95": {
+          "reference": {
+            "min": 1292,
+            "median": 1333,
+            "max": 1375,
+            "values": [
+              1375,
+              1333,
+              1292,
+              1333,
+              1292
+            ]
+          },
+          "ceiling": 4001,
+          "allowedSpan": 2668
+        }
+      }
+    },
+    {
+      "profile": "stable",
+      "mode": "sync",
+      "size": 64,
+      "protocol": {
+        "batch": {
+          "count": 126,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 328.47718253968253,
+            "median": 335.04910714285717,
+            "max": 342.7579365079365,
+            "values": [
+              331.38988095238096,
+              342.7579365079365,
+              339.67857142857144,
+              328.47718253968253,
+              335.04910714285717
+            ]
+          },
+          "ceiling": 763,
+          "allowedSpan": 427.95089285714283
+        },
+        "p50": {
+          "reference": {
+            "min": 917,
+            "median": 917,
+            "max": 917,
+            "values": [
+              917,
+              917,
+              917,
+              917,
+              917
+            ]
+          },
+          "ceiling": 2084,
+          "allowedSpan": 1167
+        },
+        "p95": {
+          "reference": {
+            "min": 1250,
+            "median": 1292,
+            "max": 1666,
+            "values": [
+              1333,
+              1292,
+              1250,
+              1292,
+              1666
+            ]
+          },
+          "ceiling": 3898,
+          "allowedSpan": 2606
+        }
+      }
+    },
+    {
+      "profile": "mixed",
+      "mode": "sync",
+      "size": 64,
+      "protocol": {
+        "batch": {
+          "count": 126,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 329.8804563492063,
+            "median": 334.3253968253968,
+            "max": 341.0421626984127,
+            "values": [
+              334.26190476190476,
+              341.0421626984127,
+              329.8804563492063,
+              334.3253968253968,
+              339.7390873015873
+            ]
+          },
+          "ceiling": 761,
+          "allowedSpan": 426.6746031746032
+        },
+        "p50": {
+          "reference": {
+            "min": 916,
+            "median": 917,
+            "max": 917,
+            "values": [
+              916,
+              917,
+              917,
+              917,
+              917
+            ]
+          },
+          "ceiling": 2084,
+          "allowedSpan": 1167
+        },
+        "p95": {
+          "reference": {
+            "min": 1291,
+            "median": 1292,
+            "max": 1333,
+            "values": [
+              1333,
+              1292,
+              1292,
+              1333,
+              1291
+            ]
+          },
+          "ceiling": 3898,
+          "allowedSpan": 2606
+        }
+      }
+    },
+    {
+      "profile": "churn",
+      "mode": "sync",
+      "size": 64,
+      "protocol": {
+        "batch": {
+          "count": 126,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 851.2733134920635,
+            "median": 916.8933531746031,
+            "max": 922.061507936508,
+            "values": [
+              920.8849206349206,
+              922.061507936508,
+              851.2733134920635,
+              916.8933531746031,
+              889.5699404761905
+            ]
+          },
+          "ceiling": 1926,
+          "allowedSpan": 1009.1066468253969
+        },
+        "p50": {
+          "reference": {
+            "min": 1292,
+            "median": 1292,
+            "max": 1334,
+            "values": [
+              1292,
+              1333,
+              1292,
+              1292,
+              1334
+            ]
+          },
+          "ceiling": 2834,
+          "allowedSpan": 1542
+        },
+        "p95": {
+          "reference": {
+            "min": 1750,
+            "median": 1792,
+            "max": 2209,
+            "values": [
+              1791,
+              1792,
+              1750,
+              1875,
+              2209
+            ]
+          },
+          "ceiling": 5148,
+          "allowedSpan": 3356
+        }
+      }
+    },
+    {
+      "profile": "once",
+      "mode": "sync",
+      "size": 64,
+      "protocol": {
+        "batch": {
+          "count": 126,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 1550.4717261904761,
+            "median": 1577.4429563492063,
+            "max": 1625.702380952381,
+            "values": [
+              1577.4429563492063,
+              1550.4717261904761,
+              1625.702380952381,
+              1570.9737103174602,
+              1602.2247023809523
+            ]
+          },
+          "ceiling": 4579,
+          "allowedSpan": 3001.5570436507937
+        },
+        "p50": {
+          "reference": {
+            "min": 2500,
+            "median": 2500,
+            "max": 2583,
+            "values": [
+              2500,
+              2500,
+              2583,
+              2500,
+              2500
+            ]
+          },
+          "ceiling": 6376,
+          "allowedSpan": 3876
+        },
+        "p95": {
+          "reference": {
+            "min": 3250,
+            "median": 3333,
+            "max": 3417,
+            "values": [
+              3250,
+              3333,
+              3417,
+              3292,
+              3334
+            ]
+          },
+          "ceiling": 11251,
+          "allowedSpan": 7918
+        }
+      }
+    },
+    {
+      "profile": "register",
+      "mode": "sync",
+      "size": 64,
+      "protocol": {
+        "batch": {
+          "count": 126,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 1077.1334325396826,
+            "median": 1111.171626984127,
+            "max": 1167.6790674603174,
+            "values": [
+              1111.171626984127,
+              1158.295138888889,
+              1080.9766865079366,
+              1167.6790674603174,
+              1077.1334325396826
+            ]
+          },
+          "ceiling": 3646,
+          "allowedSpan": 2534.828373015873
+        },
+        "p50": {
+          "reference": {
+            "min": 1500,
+            "median": 1541,
+            "max": 1583,
+            "values": [
+              1542,
+              1500,
+              1541,
+              1583,
+              1500
+            ]
+          },
+          "ceiling": 4458,
+          "allowedSpan": 2917
+        },
+        "p95": {
+          "reference": {
+            "min": 2292,
+            "median": 2417,
+            "max": 2500,
+            "values": [
+              2375,
+              2417,
+              2292,
+              2500,
+              2459
+            ]
+          },
+          "ceiling": 8961,
+          "allowedSpan": 6544
+        }
+      }
+    },
+    {
+      "profile": "register-mixed",
+      "mode": "sync",
+      "size": 64,
+      "protocol": {
+        "batch": {
+          "count": 126,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 2549.37748015873,
+            "median": 2591.8065476190477,
+            "max": 2630.4761904761904,
+            "values": [
+              2549.37748015873,
+              2591.8065476190477,
+              2618.4895833333335,
+              2562.5421626984125,
+              2630.4761904761904
+            ]
+          },
+          "ceiling": 6607,
+          "allowedSpan": 4015.1934523809523
+        },
+        "p50": {
+          "reference": {
+            "min": 2625,
+            "median": 2625,
+            "max": 2667,
+            "values": [
+              2666,
+              2625,
+              2667,
+              2625,
+              2625
+            ]
+          },
+          "ceiling": 6626,
+          "allowedSpan": 4001
+        },
+        "p95": {
+          "reference": {
+            "min": 11042,
+            "median": 11250,
+            "max": 11709,
+            "values": [
+              11416,
+              11167,
+              11250,
+              11709,
+              11042
+            ]
+          },
+          "ceiling": 31043,
+          "allowedSpan": 19793
+        }
+      }
+    },
+    {
+      "profile": "stop",
+      "mode": "sync",
+      "size": 64,
+      "protocol": {
+        "batch": {
+          "count": 126,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 1264.8184523809523,
+            "median": 1357.9712301587301,
+            "max": 1433.077380952381,
+            "values": [
+              1316.8204365079366,
+              1357.9712301587301,
+              1433.077380952381,
+              1264.8184523809523,
+              1366.3819444444443
+            ]
+          },
+          "ceiling": 4140,
+          "allowedSpan": 2782.02876984127
+        },
+        "p50": {
+          "reference": {
+            "min": 1208,
+            "median": 1209,
+            "max": 1292,
+            "values": [
+              1292,
+              1209,
+              1208,
+              1209,
+              1292
+            ]
+          },
+          "ceiling": 3794,
+          "allowedSpan": 2585
+        },
+        "p95": {
+          "reference": {
+            "min": 2375,
+            "median": 2417,
+            "max": 2541,
+            "values": [
+              2458,
+              2375,
+              2417,
+              2375,
+              2541
+            ]
+          },
+          "ceiling": 8961,
+          "allowedSpan": 6544
+        }
+      }
+    },
+    {
+      "profile": "clear",
+      "mode": "sync",
+      "size": 64,
+      "protocol": {
+        "batch": {
+          "count": 126,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 77.48363095238095,
+            "median": 87.92063492063492,
+            "max": 89.84424603174604,
+            "values": [
+              77.48363095238095,
+              89.84424603174604,
+              87.92063492063492,
+              83.1061507936508,
+              89.49156746031746
+            ]
+          },
+          "ceiling": 1600,
+          "allowedSpan": 1512.079365079365
+        },
+        "p50": {
+          "reference": {
+            "min": 84,
+            "median": 125,
+            "max": 125,
+            "values": [
+              125,
+              125,
+              125,
+              125,
+              84
+            ]
+          },
+          "ceiling": 1626,
+          "allowedSpan": 1501
+        },
+        "p95": {
+          "reference": {
+            "min": 167,
+            "median": 167,
+            "max": 167,
+            "values": [
+              167,
+              167,
+              167,
+              167,
+              167
+            ]
+          },
+          "ceiling": 3336,
+          "allowedSpan": 3169
+        }
+      }
+    },
+    {
+      "profile": "stable",
+      "mode": "async",
+      "size": 64,
+      "protocol": {
+        "batch": {
+          "count": 126,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 4013.3928571428573,
+            "median": 4058.8630952380954,
+            "max": 4178.6547619047615,
+            "values": [
+              4058.8630952380954,
+              4027.9846230158732,
+              4106.339285714285,
+              4013.3928571428573,
+              4178.6547619047615
+            ]
+          },
+          "ceiling": 6181,
+          "allowedSpan": 2122.1369047619046
+        },
+        "p50": {
+          "reference": {
+            "min": 3459,
+            "median": 3500,
+            "max": 3584,
+            "values": [
+              3459,
+              3584,
+              3541,
+              3500,
+              3500
+            ]
+          },
+          "ceiling": 5500,
+          "allowedSpan": 2000
+        },
+        "p95": {
+          "reference": {
+            "min": 4584,
+            "median": 4667,
+            "max": 4791,
+            "values": [
+              4667,
+              4584,
+              4791,
+              4708,
+              4625
+            ]
+          },
+          "ceiling": 12336,
+          "allowedSpan": 7669
+        }
+      }
+    },
+    {
+      "profile": "mixed",
+      "mode": "async",
+      "size": 64,
+      "protocol": {
+        "batch": {
+          "count": 126,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 3965.9821428571427,
+            "median": 4045.9469246031745,
+            "max": 4131.366567460317,
+            "values": [
+              4131.366567460317,
+              4129.464285714285,
+              4045.9469246031745,
+              4038.752976190476,
+              3965.9821428571427
+            ]
+          },
+          "ceiling": 6161,
+          "allowedSpan": 2115.0530753968255
+        },
+        "p50": {
+          "reference": {
+            "min": 3459,
+            "median": 3500,
+            "max": 3625,
+            "values": [
+              3541,
+              3500,
+              3500,
+              3625,
+              3459
+            ]
+          },
+          "ceiling": 5500,
+          "allowedSpan": 2000
+        },
+        "p95": {
+          "reference": {
+            "min": 4459,
+            "median": 4708,
+            "max": 5250,
+            "values": [
+              4750,
+              4542,
+              4459,
+              4708,
+              5250
+            ]
+          },
+          "ceiling": 12438,
+          "allowedSpan": 7730
+        }
+      }
+    },
+    {
+      "profile": "nested",
+      "mode": "sync",
+      "size": 64,
+      "protocol": {
+        "batch": {
+          "count": 122,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 529.6700819672132,
+            "median": 532.0824795081967,
+            "max": 559.3196721311475,
+            "values": [
+              558.998975409836,
+              559.3196721311475,
+              530.7156762295082,
+              532.0824795081967,
+              529.6700819672132
+            ]
+          },
+          "ceiling": 1157,
+          "allowedSpan": 624.9175204918033
+        },
+        "p50": {
+          "reference": {
+            "min": 917,
+            "median": 917,
+            "max": 958,
+            "values": [
+              917,
+              917,
+              917,
+              958,
+              917
+            ]
+          },
+          "ceiling": 2084,
+          "allowedSpan": 1167
+        },
+        "p95": {
+          "reference": {
+            "min": 1250,
+            "median": 1333,
+            "max": 1375,
+            "values": [
+              1333,
+              1250,
+              1375,
+              1334,
+              1292
+            ]
+          },
+          "ceiling": 4001,
+          "allowedSpan": 2668
+        }
+      }
+    },
+    {
+      "profile": "errors",
+      "mode": "sync",
+      "size": 64,
+      "protocol": {
+        "batch": {
+          "count": 126,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 2733.1750992063494,
+            "median": 2758.8249007936506,
+            "max": 2886.221726190476,
+            "values": [
+              2886.221726190476,
+              2733.1750992063494,
+              2758.8249007936506,
+              2774.1408730158732,
+              2742.6031746031745
+            ]
+          },
+          "ceiling": 5610,
+          "allowedSpan": 2851.1750992063494
+        },
+        "p50": {
+          "reference": {
+            "min": 4084,
+            "median": 4125,
+            "max": 4208,
+            "values": [
+              4125,
+              4084,
+              4125,
+              4208,
+              4125
+            ]
+          },
+          "ceiling": 8500,
+          "allowedSpan": 4375
+        },
+        "p95": {
+          "reference": {
+            "min": 5417,
+            "median": 5583,
+            "max": 5709,
+            "values": [
+              5625,
+              5417,
+              5500,
+              5709,
+              5583
+            ]
+          },
+          "ceiling": 14626,
+          "allowedSpan": 9043
+        }
+      }
+    },
+    {
+      "profile": "errors",
+      "mode": "async",
+      "size": 64,
+      "protocol": {
+        "batch": {
+          "count": 126,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 6361.523809523809,
+            "median": 6879.485119047619,
+            "max": 7182.684027777777,
+            "values": [
+              6361.523809523809,
+              6879.485119047619,
+              6922.991567460317,
+              7182.684027777777,
+              6733.939980158731
+            ]
+          },
+          "ceiling": 13852,
+          "allowedSpan": 6972.514880952381
+        },
+        "p50": {
+          "reference": {
+            "min": 6916,
+            "median": 6958,
+            "max": 7084,
+            "values": [
+              6958,
+              6958,
+              6916,
+              7000,
+              7084
+            ]
+          },
+          "ceiling": 14166,
+          "allowedSpan": 7208
+        },
+        "p95": {
+          "reference": {
+            "min": 10125,
+            "median": 11209,
+            "max": 11500,
+            "values": [
+              11500,
+              10666,
+              10125,
+              11416,
+              11209
+            ]
+          },
+          "ceiling": 28691,
+          "allowedSpan": 17482
+        }
+      }
+    },
+    {
+      "profile": "blocked-mutation",
+      "mode": "async",
+      "size": 64,
+      "protocol": {
+        "batch": {
+          "count": 126,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 4932.311507936508,
+            "median": 5146.080357142857,
+            "max": 5371.507440476191,
+            "values": [
+              5371.507440476191,
+              5202.278769841269,
+              5146.080357142857,
+              4932.311507936508,
+              5124.958333333333
+            ]
+          },
+          "ceiling": 10385,
+          "allowedSpan": 5238.919642857143
+        },
+        "p50": {
+          "reference": {
+            "min": 4458,
+            "median": 4500,
+            "max": 5292,
+            "values": [
+              4458,
+              4458,
+              5292,
+              4583,
+              4500
+            ]
+          },
+          "ceiling": 9250,
+          "allowedSpan": 4750
+        },
+        "p95": {
+          "reference": {
+            "min": 6292,
+            "median": 6416,
+            "max": 9500,
+            "values": [
+              6292,
+              6292,
+              9500,
+              7333,
+              6416
+            ]
+          },
+          "ceiling": 16708,
+          "allowedSpan": 10292
+        }
+      }
+    },
+    {
+      "profile": "stable",
+      "mode": "sync",
+      "size": 1024,
+      "protocol": {
+        "batch": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 5646.214285714285,
+            "median": 5725.464285714285,
+            "max": 5967.25,
+            "values": [
+              5967.25,
+              5733.991071428572,
+              5646.214285714285,
+              5718.026785714285,
+              5725.464285714285
+            ]
+          },
+          "ceiling": 11543,
+          "allowedSpan": 5817.535714285715
+        },
+        "p50": {
+          "reference": {
+            "min": 5833,
+            "median": 5917,
+            "max": 7333,
+            "values": [
+              5875,
+              5917,
+              7333,
+              6042,
+              5833
+            ]
+          },
+          "ceiling": 12084,
+          "allowedSpan": 6167
+        },
+        "p95": {
+          "reference": {
+            "min": 16125,
+            "median": 16375,
+            "max": 18750,
+            "values": [
+              16375,
+              16125,
+              18750,
+              16459,
+              16166
+            ]
+          },
+          "ceiling": 41606,
+          "allowedSpan": 25231
+        }
+      }
+    },
+    {
+      "profile": "mixed",
+      "mode": "sync",
+      "size": 1024,
+      "protocol": {
+        "batch": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 6088.169642857143,
+            "median": 6227.294642857143,
+            "max": 6360.875,
+            "values": [
+              6148.4375,
+              6360.875,
+              6088.169642857143,
+              6227.294642857143,
+              6346.732142857143
+            ]
+          },
+          "ceiling": 12547,
+          "allowedSpan": 6319.705357142857
+        },
+        "p50": {
+          "reference": {
+            "min": 6625,
+            "median": 6708,
+            "max": 6750,
+            "values": [
+              6750,
+              6750,
+              6625,
+              6666,
+              6708
+            ]
+          },
+          "ceiling": 13666,
+          "allowedSpan": 6958
+        },
+        "p95": {
+          "reference": {
+            "min": 14833,
+            "median": 16042,
+            "max": 16250,
+            "values": [
+              16250,
+              16042,
+              15334,
+              14833,
+              16125
+            ]
+          },
+          "ceiling": 40773,
+          "allowedSpan": 24731
+        }
+      }
+    },
+    {
+      "profile": "churn",
+      "mode": "sync",
+      "size": 1024,
+      "protocol": {
+        "batch": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 15124.63392857143,
+            "median": 15447.9375,
+            "max": 15544.651785714286,
+            "values": [
+              15531.61607142857,
+              15447.9375,
+              15371.651785714286,
+              15124.63392857143,
+              15544.651785714286
+            ]
+          },
+          "ceiling": 30988,
+          "allowedSpan": 15540.0625
+        },
+        "p50": {
+          "reference": {
+            "min": 11667,
+            "median": 12042,
+            "max": 12291,
+            "values": [
+              12291,
+              12209,
+              11792,
+              11667,
+              12042
+            ]
+          },
+          "ceiling": 24334,
+          "allowedSpan": 12292
+        },
+        "p95": {
+          "reference": {
+            "min": 20958,
+            "median": 23167,
+            "max": 23833,
+            "values": [
+              20958,
+              23167,
+              22083,
+              23833,
+              23666
+            ]
+          },
+          "ceiling": 58586,
+          "allowedSpan": 35419
+        }
+      }
+    },
+    {
+      "profile": "once",
+      "mode": "sync",
+      "size": 1024,
+      "protocol": {
+        "batch": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 25461.651785714286,
+            "median": 27953.866071428572,
+            "max": 28908.125,
+            "values": [
+              27953.866071428572,
+              26806.928571428572,
+              28908.125,
+              25461.651785714286,
+              28223.95535714286
+            ]
+          },
+          "ceiling": 77016,
+          "allowedSpan": 49062.13392857143
+        },
+        "p50": {
+          "reference": {
+            "min": 25500,
+            "median": 27125,
+            "max": 28709,
+            "values": [
+              25625,
+              27125,
+              28709,
+              25500,
+              27292
+            ]
+          },
+          "ceiling": 74875,
+          "allowedSpan": 47750
+        },
+        "p95": {
+          "reference": {
+            "min": 36333,
+            "median": 38708,
+            "max": 39459,
+            "values": [
+              38833,
+              37875,
+              36333,
+              38708,
+              39459
+            ]
+          },
+          "ceiling": 131730,
+          "allowedSpan": 93022
+        }
+      }
+    },
+    {
+      "profile": "register",
+      "mode": "sync",
+      "size": 1024,
+      "protocol": {
+        "batch": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 20125.73214285714,
+            "median": 22129.821428571428,
+            "max": 22914.0625,
+            "values": [
+              22129.821428571428,
+              20992.553571428572,
+              22664.428571428572,
+              20125.73214285714,
+              22914.0625
+            ]
+          },
+          "ceiling": 65368,
+          "allowedSpan": 43238.17857142857
+        },
+        "p50": {
+          "reference": {
+            "min": 19709,
+            "median": 21750,
+            "max": 22958,
+            "values": [
+              22208,
+              22958,
+              19709,
+              19917,
+              21750
+            ]
+          },
+          "ceiling": 64125,
+          "allowedSpan": 42375
+        },
+        "p95": {
+          "reference": {
+            "min": 34292,
+            "median": 36750,
+            "max": 37125,
+            "values": [
+              36750,
+              34667,
+              34292,
+              37125,
+              36750
+            ]
+          },
+          "ceiling": 126835,
+          "allowedSpan": 90085
+        }
+      }
+    },
+    {
+      "profile": "register-mixed",
+      "mode": "sync",
+      "size": 1024,
+      "protocol": {
+        "batch": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 382746.66071428574,
+            "median": 384523.0714285714,
+            "max": 385702.3839285714,
+            "values": [
+              385159.22321428574,
+              382746.66071428574,
+              384523.0714285714,
+              385702.3839285714,
+              383973.23214285716
+            ]
+          },
+          "ceiling": 790155,
+          "allowedSpan": 405631.9285714286
+        },
+        "p50": {
+          "reference": {
+            "min": 372750,
+            "median": 374875,
+            "max": 378334,
+            "values": [
+              374000,
+              372750,
+              378334,
+              377875,
+              374875
+            ]
+          },
+          "ceiling": 770375,
+          "allowedSpan": 395500
+        },
+        "p95": {
+          "reference": {
+            "min": 407709,
+            "median": 449333,
+            "max": 477250,
+            "values": [
+              449333,
+              477250,
+              421333,
+              461583,
+              407709
+            ]
+          },
+          "ceiling": 1158293,
+          "allowedSpan": 708960
+        }
+      }
+    },
+    {
+      "profile": "stop",
+      "mode": "sync",
+      "size": 1024,
+      "protocol": {
+        "batch": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 20517.491071428572,
+            "median": 21042.785714285714,
+            "max": 22494.04464285714,
+            "values": [
+              21042.785714285714,
+              20517.491071428572,
+              22494.04464285714,
+              20573.651785714286,
+              21535.35714285714
+            ]
+          },
+          "ceiling": 63194,
+          "allowedSpan": 42151.21428571429
+        },
+        "p50": {
+          "reference": {
+            "min": 18167,
+            "median": 20458,
+            "max": 21250,
+            "values": [
+              20500,
+              18583,
+              21250,
+              18167,
+              20458
+            ]
+          },
+          "ceiling": 61541,
+          "allowedSpan": 41083
+        },
+        "p95": {
+          "reference": {
+            "min": 31584,
+            "median": 34459,
+            "max": 37542,
+            "values": [
+              34125,
+              37542,
+              34459,
+              31584,
+              35250
+            ]
+          },
+          "ceiling": 121108,
+          "allowedSpan": 86649
+        }
+      }
+    },
+    {
+      "profile": "clear",
+      "mode": "sync",
+      "size": 1024,
+      "protocol": {
+        "batch": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 190.49107142857142,
+            "median": 207.58928571428572,
+            "max": 222.46428571428572,
+            "values": [
+              222.46428571428572,
+              190.49107142857142,
+              207.97321428571428,
+              207.58928571428572,
+              205.36607142857142
+            ]
+          },
+          "ceiling": 21524,
+          "allowedSpan": 21316.410714285714
+        },
+        "p50": {
+          "reference": {
+            "min": 125,
+            "median": 166,
+            "max": 166,
+            "values": [
+              125,
+              166,
+              125,
+              166,
+              166
+            ]
+          },
+          "ceiling": 20957,
+          "allowedSpan": 20791
+        },
+        "p95": {
+          "reference": {
+            "min": 416,
+            "median": 458,
+            "max": 583,
+            "values": [
+              583,
+              417,
+              458,
+              416,
+              542
+            ]
+          },
+          "ceiling": 36105,
+          "allowedSpan": 35647
+        }
+      }
+    },
+    {
+      "profile": "stable",
+      "mode": "async",
+      "size": 1024,
+      "protocol": {
+        "batch": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 61139.13392857143,
+            "median": 62788.330357142855,
+            "max": 63568.46428571428,
+            "values": [
+              61139.13392857143,
+              63388.77678571428,
+              62788.330357142855,
+              63568.46428571428,
+              62770.09821428572
+            ]
+          },
+          "ceiling": 94275,
+          "allowedSpan": 31486.669642857145
+        },
+        "p50": {
+          "reference": {
+            "min": 48917,
+            "median": 50416,
+            "max": 54375,
+            "values": [
+              51167,
+              49750,
+              50416,
+              54375,
+              48917
+            ]
+          },
+          "ceiling": 75874,
+          "allowedSpan": 25458
+        },
+        "p95": {
+          "reference": {
+            "min": 138583,
+            "median": 141083,
+            "max": 156917,
+            "values": [
+              156917,
+              139125,
+              141083,
+              143542,
+              138583
+            ]
+          },
+          "ceiling": 353376,
+          "allowedSpan": 212293
+        }
+      }
+    },
+    {
+      "profile": "mixed",
+      "mode": "async",
+      "size": 1024,
+      "protocol": {
+        "batch": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 63225.07142857143,
+            "median": 64379.11607142857,
+            "max": 65247.767857142855,
+            "values": [
+              64797.267857142855,
+              63682.294642857145,
+              65247.767857142855,
+              64379.11607142857,
+              63225.07142857143
+            ]
+          },
+          "ceiling": 96661,
+          "allowedSpan": 32281.883928571428
+        },
+        "p50": {
+          "reference": {
+            "min": 51750,
+            "median": 53750,
+            "max": 55084,
+            "values": [
+              55084,
+              53083,
+              54667,
+              53750,
+              51750
+            ]
+          },
+          "ceiling": 80875,
+          "allowedSpan": 27125
+        },
+        "p95": {
+          "reference": {
+            "min": 131833,
+            "median": 136083,
+            "max": 143125,
+            "values": [
+              137709,
+              136083,
+              143125,
+              131833,
+              135500
+            ]
+          },
+          "ceiling": 340876,
+          "allowedSpan": 204793
+        }
+      }
+    },
+    {
+      "profile": "nested",
+      "mode": "sync",
+      "size": 1024,
+      "protocol": {
+        "batch": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 8104.553571428572,
+            "median": 8356.035714285714,
+            "max": 8746.642857142857,
+            "values": [
+              8746.642857142857,
+              8104.553571428572,
+              8302.44642857143,
+              8356.035714285714,
+              8568.07142857143
+            ]
+          },
+          "ceiling": 16805,
+          "allowedSpan": 8448.964285714286
+        },
+        "p50": {
+          "reference": {
+            "min": 8625,
+            "median": 8625,
+            "max": 8833,
+            "values": [
+              8625,
+              8625,
+              8708,
+              8625,
+              8833
+            ]
+          },
+          "ceiling": 17500,
+          "allowedSpan": 8875
+        },
+        "p95": {
+          "reference": {
+            "min": 13500,
+            "median": 13708,
+            "max": 14208,
+            "values": [
+              13666,
+              14042,
+              13708,
+              14208,
+              13500
+            ]
+          },
+          "ceiling": 34938,
+          "allowedSpan": 21230
+        }
+      }
+    },
+    {
+      "profile": "errors",
+      "mode": "sync",
+      "size": 1024,
+      "protocol": {
+        "batch": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 12210.1875,
+            "median": 12410.357142857143,
+            "max": 12620.535714285714,
+            "values": [
+              12353.776785714286,
+              12573.660714285714,
+              12410.357142857143,
+              12210.1875,
+              12620.535714285714
+            ]
+          },
+          "ceiling": 24913,
+          "allowedSpan": 12502.642857142857
+        },
+        "p50": {
+          "reference": {
+            "min": 11542,
+            "median": 12375,
+            "max": 13667,
+            "values": [
+              11875,
+              13667,
+              12583,
+              12375,
+              11542
+            ]
+          },
+          "ceiling": 25000,
+          "allowedSpan": 12625
+        },
+        "p95": {
+          "reference": {
+            "min": 23916,
+            "median": 25500,
+            "max": 26500,
+            "values": [
+              23916,
+              25500,
+              25708,
+              24292,
+              26500
+            ]
+          },
+          "ceiling": 64418,
+          "allowedSpan": 38918
+        }
+      }
+    },
+    {
+      "profile": "errors",
+      "mode": "async",
+      "size": 1024,
+      "protocol": {
+        "batch": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 63898.05357142857,
+            "median": 66891.74107142857,
+            "max": 67981.04464285714,
+            "values": [
+              67981.04464285714,
+              66891.74107142857,
+              66444.94642857143,
+              67402.14285714286,
+              63898.05357142857
+            ]
+          },
+          "ceiling": 133876,
+          "allowedSpan": 66984.25892857143
+        },
+        "p50": {
+          "reference": {
+            "min": 56750,
+            "median": 58083,
+            "max": 59333,
+            "values": [
+              58083,
+              57125,
+              59333,
+              56750,
+              59292
+            ]
+          },
+          "ceiling": 116416,
+          "allowedSpan": 58333
+        },
+        "p95": {
+          "reference": {
+            "min": 82208,
+            "median": 113208,
+            "max": 174750,
+            "values": [
+              91417,
+              82208,
+              139916,
+              113208,
+              174750
+            ]
+          },
+          "ceiling": 283688,
+          "allowedSpan": 170480
+        }
+      }
+    },
+    {
+      "profile": "blocked-mutation",
+      "mode": "async",
+      "size": 1024,
+      "protocol": {
+        "batch": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 7,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 70282,
+            "median": 71678.96428571429,
+            "max": 72286.83928571429,
+            "values": [
+              71792.03571428571,
+              72286.83928571429,
+              71678.96428571429,
+              70616.05357142857,
+              70282
+            ]
+          },
+          "ceiling": 143450,
+          "allowedSpan": 71771.03571428571
+        },
+        "p50": {
+          "reference": {
+            "min": 65916,
+            "median": 66625,
+            "max": 70042,
+            "values": [
+              67000,
+              70042,
+              66625,
+              65916,
+              66167
+            ]
+          },
+          "ceiling": 133500,
+          "allowedSpan": 66875
+        },
+        "p95": {
+          "reference": {
+            "min": 86041,
+            "median": 90500,
+            "max": 93542,
+            "values": [
+              90500,
+              89167,
+              86041,
+              93542,
+              91250
+            ]
+          },
+          "ceiling": 226918,
+          "allowedSpan": 136418
+        }
+      }
+    }
+  ],
+  "controls": [
+    {
+      "profile": "clock-read",
+      "mode": "sync",
+      "size": 0,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "stats": {
+        "batch": {
+          "min": 38.340087890625,
+          "median": 44.4615478515625,
+          "max": 46.01788330078125,
+          "values": [
+            44.7767333984375,
+            42.6864013671875,
+            46.01788330078125,
+            44.4615478515625,
+            38.340087890625
+          ]
+        },
+        "p50": {
+          "min": 84,
+          "median": 84,
+          "max": 125,
+          "values": [
+            84,
+            84,
+            125,
+            84,
+            125
+          ]
+        },
+        "p95": {
+          "min": 125,
+          "median": 167,
+          "max": 167,
+          "values": [
+            125,
+            167,
+            167,
+            166,
+            167
+          ]
+        }
+      }
+    },
+    {
+      "profile": "empty-call",
+      "mode": "sync",
+      "size": 0,
+      "protocol": {
+        "batch": {
+          "count": 1024,
+          "warmup": 8,
+          "blocks": 16
+        },
+        "latency": {
+          "count": 48,
+          "warmup": 8,
+          "blocks": 12
+        }
+      },
+      "stats": {
+        "batch": {
+          "min": 13.7532958984375,
+          "median": 14.3255615234375,
+          "max": 16.3472900390625,
+          "values": [
+            14.3255615234375,
+            16.3472900390625,
+            16.23016357421875,
+            13.7532958984375,
+            14.12451171875
+          ]
+        },
+        "p50": {
+          "min": 83,
+          "median": 83,
+          "max": 83,
+          "values": [
+            83,
+            83,
+            83,
+            83,
+            83
+          ]
+        },
+        "p95": {
+          "min": 125,
+          "median": 125,
+          "max": 125,
+          "values": [
+            125,
+            125,
+            125,
+            125,
+            125
+          ]
+        }
+      }
+    }
+  ],
+  "resourceOnce": [
+    {
+      "size": 0,
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 60.873046875,
+            "median": 62.98828125,
+            "max": 72.103515625,
+            "values": [
+              60.873046875,
+              72.103515625,
+              61.359375,
+              64.94140625,
+              62.98828125
+            ]
+          },
+          "ceiling": 219,
+          "allowedSpan": 156.01171875
+        },
+        "p50": {
+          "reference": {
+            "min": 83,
+            "median": 83,
+            "max": 84,
+            "values": [
+              83,
+              83,
+              83,
+              83,
+              84
+            ]
+          },
+          "ceiling": 416,
+          "allowedSpan": 333
+        },
+        "p95": {
+          "reference": {
+            "min": 125,
+            "median": 125,
+            "max": 125,
+            "values": [
+              125,
+              125,
+              125,
+              125,
+              125
+            ]
+          },
+          "ceiling": 981,
+          "allowedSpan": 856
+        }
+      }
+    },
+    {
+      "size": 1,
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 67.3828125,
+            "median": 71.044921875,
+            "max": 78.04296875,
+            "values": [
+              71.044921875,
+              71.044921875,
+              78.04296875,
+              68.84765625,
+              67.3828125
+            ]
+          },
+          "ceiling": 292,
+          "allowedSpan": 220.955078125
+        },
+        "p50": {
+          "reference": {
+            "min": 83,
+            "median": 84,
+            "max": 84,
+            "values": [
+              84,
+              83,
+              84,
+              83,
+              84
+            ]
+          },
+          "ceiling": 460,
+          "allowedSpan": 376
+        },
+        "p95": {
+          "reference": {
+            "min": 125,
+            "median": 125,
+            "max": 167,
+            "values": [
+              125,
+              125,
+              125,
+              125,
+              167
+            ]
+          },
+          "ceiling": 1106,
+          "allowedSpan": 981
+        }
+      }
+    },
+    {
+      "size": 8,
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 150.796875,
+            "median": 156.73828125,
+            "max": 163.4921875,
+            "values": [
+              155.109375,
+              156.73828125,
+              163.4921875,
+              156.982421875,
+              150.796875
+            ]
+          },
+          "ceiling": 566,
+          "allowedSpan": 409.26171875
+        },
+        "p50": {
+          "reference": {
+            "min": 166,
+            "median": 166,
+            "max": 167,
+            "values": [
+              167,
+              166,
+              166,
+              166,
+              166
+            ]
+          },
+          "ceiling": 790,
+          "allowedSpan": 624
+        },
+        "p95": {
+          "reference": {
+            "min": 209,
+            "median": 209,
+            "max": 250,
+            "values": [
+              250,
+              209,
+              209,
+              209,
+              209
+            ]
+          },
+          "ceiling": 1440,
+          "allowedSpan": 1231
+        }
+      }
+    },
+    {
+      "size": 64,
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 674.15625,
+            "median": 688.1484375,
+            "max": 708.328125,
+            "values": [
+              689.125,
+              674.15625,
+              708.328125,
+              688.1484375,
+              687.828125
+            ]
+          },
+          "ceiling": 2800,
+          "allowedSpan": 2111.8515625
+        },
+        "p50": {
+          "reference": {
+            "min": 625,
+            "median": 666,
+            "max": 667,
+            "values": [
+              666,
+              667,
+              666,
+              666,
+              625
+            ]
+          },
+          "ceiling": 2708,
+          "allowedSpan": 2042
+        },
+        "p95": {
+          "reference": {
+            "min": 875,
+            "median": 875,
+            "max": 959,
+            "values": [
+              875,
+              959,
+              875,
+              875,
+              875
+            ]
+          },
+          "ceiling": 5106,
+          "allowedSpan": 4231
+        }
+      }
+    },
+    {
+      "size": 1024,
+      "metrics": {
+        "batch": {
+          "reference": {
+            "min": 5614.5,
+            "median": 6208.25,
+            "max": 6500,
+            "values": [
+              6500,
+              5911.375,
+              6208.25,
+              5614.5,
+              6380.125
+            ]
+          },
+          "ceiling": 33525,
+          "allowedSpan": 27316.75
+        },
+        "p50": {
+          "reference": {
+            "min": 5167,
+            "median": 5250,
+            "max": 5709,
+            "values": [
+              5709,
+              5167,
+              5167,
+              5334,
+              5250
+            ]
+          },
+          "ceiling": 31125,
+          "allowedSpan": 25875
+        },
+        "p95": {
+          "reference": {
+            "min": 11875,
+            "median": 12125,
+            "max": 12625,
+            "values": [
+              12625,
+              12167,
+              12000,
+              11875,
+              12125
+            ]
+          },
+          "ceiling": 65273,
+          "allowedSpan": 53148
+        }
+      }
+    }
+  ],
+  "onceGrowthBatchCeiling": 24,
+  "memory": [
+    {
+      "phase": "registered",
+      "metric": "heapUsed",
+      "reference": {
+        "min": 1513560,
+        "median": 1727336,
+        "max": 2115888,
+        "values": [
+          2108600,
+          1513560,
+          1718264,
+          1727336,
+          2115888
+        ]
+      },
+      "ceiling": 2378032,
+      "allowedSpan": 650696
+    },
+    {
+      "phase": "registered",
+      "metric": "rss",
+      "reference": {
+        "min": 2883584,
+        "median": 2949120,
+        "max": 3014656,
+        "values": [
+          2883584,
+          2949120,
+          2949120,
+          3014656,
+          2998272
+        ]
+      },
+      "ceiling": 5111808,
+      "allowedSpan": 2162688
+    },
+    {
+      "phase": "blocked",
+      "metric": "heapUsed",
+      "reference": {
+        "min": 9983216,
+        "median": 10196992,
+        "max": 10585528,
+        "values": [
+          10578256,
+          9983216,
+          10187920,
+          10196992,
+          10585528
+        ]
+      },
+      "ceiling": 11634104,
+      "allowedSpan": 1437112
+    },
+    {
+      "phase": "blocked",
+      "metric": "rss",
+      "reference": {
+        "min": 13762560,
+        "median": 13910016,
+        "max": 13942784,
+        "values": [
+          13762560,
+          13910016,
+          13844480,
+          13926400,
+          13942784
+        ]
+      },
+      "ceiling": 16039936,
+      "allowedSpan": 2129920
+    },
+    {
+      "phase": "released",
+      "metric": "heapUsed",
+      "reference": {
+        "min": -586568,
+        "median": -372792,
+        "max": 15712,
+        "values": [
+          8568,
+          -586568,
+          -381864,
+          -372792,
+          15712
+        ]
+      },
+      "ceiling": 277856,
+      "allowedSpan": 650648
+    },
+    {
+      "phase": "released",
+      "metric": "rss",
+      "reference": {
+        "min": 2277376,
+        "median": 2441216,
+        "max": 2473984,
+        "values": [
+          2277376,
+          2473984,
+          2375680,
+          2441216,
+          2441216
+        ]
+      },
+      "ceiling": 4571136,
+      "allowedSpan": 2129920
+    }
+  ],
+  "bundle": [
+    {
+      "file": "package/ebexjs.js",
+      "minifiedBytes": 4034,
+      "gzipBytes": 1643
+    },
+    {
+      "file": "package/ebexjs.mjs",
+      "minifiedBytes": 3581,
+      "gzipBytes": 1442
+    }
+  ]
+}

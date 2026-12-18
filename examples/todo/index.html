@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>EBEXJS • Todo App</title>
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            :root {
+                color-scheme: dark;
+                font-family:
+                    "Inter",
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    "Segoe UI",
+                    sans-serif;
+                background-color: #0a0a0a;
+                color: #e5e5e5;
+                --accent: #20a6f7;
+                --surface: #141414;
+                --border: rgba(255, 255, 255, 0.08);
+                --muted: #8f8f8f;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: flex-start;
+                padding: 5vh 1rem;
+                background: #0a0a0a;
+            }
+
+            .app {
+                width: min(560px, 100%);
+                padding: 0;
+            }
+
+            h1 {
+                margin: 0 0 2.5rem 0;
+                font-size: clamp(1.85rem, 3vw, 2.2rem);
+                letter-spacing: -0.02em;
+                font-weight: 500;
+                color: #ffffff;
+            }
+
+            form {
+                display: flex;
+                gap: 0.5rem;
+                margin-bottom: 2rem;
+                align-items: stretch;
+            }
+
+            input[type="text"] {
+                flex: 1 1 auto;
+                padding: 0.75rem 1rem;
+                border-radius: 10px;
+                border: 1px solid var(--border);
+                background: var(--surface);
+                color: #ffffff;
+                font-size: 0.95rem;
+                transition:
+                    border-color 180ms ease,
+                    background-color 180ms ease;
+            }
+
+            input[type="text"]::placeholder {
+                color: var(--muted);
+            }
+
+            input[type="text"]:focus {
+                border-color: rgba(32, 166, 247, 0.5);
+                outline: none;
+                background: rgba(20, 20, 20, 0.8);
+            }
+
+            button {
+                border: none;
+                border-radius: 10px;
+                padding: 0.75rem 1.25rem;
+                font-size: 0.95rem;
+                font-weight: 500;
+                cursor: pointer;
+                background: var(--accent);
+                color: #0a0a0a;
+                transition:
+                    background-color 160ms ease,
+                    opacity 160ms ease;
+            }
+
+            button:focus-visible {
+                outline: 2px solid var(--accent);
+                outline-offset: 2px;
+            }
+
+            button:disabled {
+                opacity: 0.35;
+                cursor: not-allowed;
+            }
+
+            button:hover:not(:disabled) {
+                background: #3db4ff;
+            }
+
+            button:active:not(:disabled) {
+                background: #1a9ae8;
+            }
+
+            .toolbar {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 1rem;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 1.5rem;
+            }
+
+            .filters {
+                display: flex;
+                align-items: center;
+                gap: 0.25rem;
+            }
+
+            .filter-btn {
+                background: transparent;
+                color: var(--muted);
+                padding: 0.5rem 1rem;
+                font-weight: 500;
+                transition: color 160ms ease;
+            }
+
+            .filter-btn:hover:not(:disabled) {
+                color: #e5e5e5;
+                background: transparent;
+            }
+
+            .filter-btn.active {
+                background: transparent;
+                color: #ffffff;
+            }
+
+            .summary {
+                font-size: 0.9rem;
+                color: var(--muted);
+                font-weight: 400;
+            }
+
+            .ghost-btn {
+                background: transparent;
+                color: var(--muted);
+                border: 1px solid var(--border);
+                padding: 0.5rem 1rem;
+                font-weight: 500;
+            }
+
+            .ghost-btn:hover:not(:disabled) {
+                color: #e5e5e5;
+                background: rgba(255, 255, 255, 0.03);
+            }
+
+            .ghost-btn:disabled {
+                border-color: rgba(255, 255, 255, 0.04);
+                color: rgba(112, 112, 112, 0.4);
+            }
+
+            ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                display: grid;
+                gap: 0.5rem;
+            }
+
+            li {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                padding: 0.85rem 1rem;
+                border-radius: 10px;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                transition:
+                    border-color 160ms ease,
+                    background-color 160ms ease;
+            }
+
+            li:hover {
+                border-color: rgba(255, 255, 255, 0.12);
+                background: rgba(20, 20, 20, 0.9);
+            }
+
+            input[type="checkbox"] {
+                width: 1rem;
+                height: 1rem;
+                accent-color: var(--accent);
+                cursor: pointer;
+                flex-shrink: 0;
+            }
+
+            li.completed .todo-text {
+                text-decoration: line-through;
+                color: var(--muted);
+            }
+
+            .todo-text {
+                flex: 1 1 auto;
+                font-size: 0.95rem;
+                color: #e5e5e5;
+            }
+
+            li button {
+                background: transparent;
+                color: var(--muted);
+                padding: 0.4rem 0.85rem;
+                font-size: 0.85rem;
+                border: 1px solid transparent;
+                opacity: 0;
+                transition:
+                    opacity 160ms ease,
+                    color 160ms ease,
+                    border-color 160ms ease;
+            }
+
+            li:hover button {
+                opacity: 1;
+            }
+
+            li button:hover {
+                color: #ff5555;
+                border-color: rgba(255, 85, 85, 0.25);
+                background: rgba(255, 85, 85, 0.08);
+            }
+
+            .empty-state {
+                margin: 3rem 0;
+                text-align: center;
+                color: var(--muted);
+                font-size: 0.95rem;
+            }
+
+            @media (max-width: 600px) {
+                .app {
+                    padding: 0;
+                }
+
+                form {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+
+                button,
+                input[type="text"] {
+                    width: 100%;
+                }
+
+                .toolbar {
+                    flex-direction: column;
+                    align-items: stretch;
+                    gap: 1rem;
+                }
+
+                .filters {
+                    justify-content: flex-start;
+                }
+
+                .summary {
+                    text-align: left;
+                }
+
+                .ghost-btn {
+                    width: 100%;
+                }
+
+                li button {
+                    opacity: 1;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main class="app">
+            <h1>Tasks</h1>
+            <form id="todo-form" autocomplete="off">
+                <input
+                    id="todo-input"
+                    type="text"
+                    placeholder="What needs to be done?"
+                    aria-label="Add a new todo"
+                />
+                <button type="submit">Add</button>
+            </form>
+
+            <section class="toolbar">
+                <div class="filters" role="group" aria-label="Todo filters">
+                    <button class="filter-btn active" data-filter="all">
+                        All
+                    </button>
+                    <button class="filter-btn" data-filter="active">
+                        Active
+                    </button>
+                    <button class="filter-btn" data-filter="completed">
+                        Completed
+                    </button>
+                </div>
+                <div class="summary" id="summary">0 items · 0 completed</div>
+                <button id="clear-completed" class="ghost-btn" type="button">
+                    Clear completed
+                </button>
+            </section>
+
+            <ul id="todo-list" aria-live="polite"></ul>
+            <div class="empty-state" id="empty-state">No tasks yet.</div>
+        </main>
+
+        <script type="importmap">
+            {
+                "imports": {
+                    "@persevie/ebexjs": "../../packages/ebexjs/ebexjs.mjs"
+                }
+            }
+        </script>
+        <script type="module">
+            import { createEventBus } from "@persevie/ebexjs";
+
+            // Commands change the list and then publish what happened. The
+            // view and the activity log listen independently of each other.
+            const bus = createEventBus();
+            const state = { todos: [], filter: "all", nextId: 1 };
+
+            const summary = document.querySelector("#summary");
+            const form = document.querySelector("#todo-form");
+            const input = document.querySelector("#todo-input");
+            const list = document.querySelector("#todo-list");
+            const emptyState = document.querySelector("#empty-state");
+            const clearCompleted = document.querySelector("#clear-completed");
+            const filterButtons = Array.from(
+                document.querySelectorAll(".filter-btn[data-filter]"),
+            );
+            const filters = {
+                all: () => true,
+                active: (todo) => !todo.completed,
+                completed: (todo) => todo.completed,
+            };
+            const changes = [
+                "todo.added",
+                "todo.toggled",
+                "todo.removed",
+                "todos.cleared",
+                "filter.changed",
+            ];
+
+            function addTodo(text) {
+                const normalized = text.trim();
+                if (normalized.length === 0) return;
+                const todo = {
+                    id: state.nextId++,
+                    text: normalized,
+                    completed: false,
+                };
+                state.todos.push(todo);
+                bus.emit("todo.added", { id: todo.id, text: todo.text });
+            }
+
+            function toggleTodo(id) {
+                const todo = state.todos.find((item) => item.id === id);
+                if (todo === undefined) return;
+                todo.completed = !todo.completed;
+                bus.emit("todo.toggled", { id, completed: todo.completed });
+            }
+
+            function removeTodo(id) {
+                const before = state.todos.length;
+                state.todos = state.todos.filter((todo) => todo.id !== id);
+                if (state.todos.length === before) return;
+                bus.emit("todo.removed", { id });
+            }
+
+            function clearCompletedTodos() {
+                const before = state.todos.length;
+                state.todos = state.todos.filter((todo) => !todo.completed);
+                const removed = before - state.todos.length;
+                if (removed === 0) return;
+                bus.emit("todos.cleared", { removed });
+            }
+
+            function setFilter(filter) {
+                if (!(filter in filters) || filter === state.filter) return;
+                state.filter = filter;
+                bus.emit("filter.changed", { filter });
+            }
+
+            function render() {
+                const visible = state.todos.filter(filters[state.filter]);
+                const items = visible.map((todo) => {
+                    const item = document.createElement("li");
+                    item.classList.toggle("completed", todo.completed);
+                    const checkbox = document.createElement("input");
+                    checkbox.type = "checkbox";
+                    checkbox.checked = todo.completed;
+                    checkbox.dataset.id = String(todo.id);
+                    checkbox.setAttribute("aria-label", `Toggle ${todo.text}`);
+                    const text = document.createElement("span");
+                    text.className = "todo-text";
+                    text.textContent = todo.text;
+                    const remove = document.createElement("button");
+                    remove.type = "button";
+                    remove.textContent = "Remove";
+                    remove.dataset.id = String(todo.id);
+                    remove.className = "filter-btn";
+                    item.append(checkbox, text, remove);
+                    return item;
+                });
+                list.replaceChildren(...items);
+                emptyState.hidden = items.length > 0;
+
+                const total = state.todos.length;
+                const completed = state.todos.filter(filters.completed).length;
+                summary.textContent = `${total} item${total === 1 ? "" : "s"} · ${completed} completed`;
+                clearCompleted.disabled = completed === 0;
+                for (const button of filterButtons) {
+                    const active = button.dataset.filter === state.filter;
+                    button.classList.toggle("active", active);
+                    button.setAttribute("aria-pressed", String(active));
+                }
+            }
+
+            // The view runs first; one failing listener does not stop the others.
+            for (const name of changes) {
+                bus.on(name, render, { priority: 1 });
+                bus.on(name, (change) =>
+                    console.info(`[todo] ${name}`, change),
+                );
+            }
+
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+                addTodo(input.value);
+                input.value = "";
+            });
+            input.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") input.value = "";
+            });
+            list.addEventListener("click", (event) => {
+                const button = event.target.closest("button[data-id]");
+                if (button !== null) removeTodo(Number(button.dataset.id));
+            });
+            list.addEventListener("change", (event) => {
+                const checkbox = event.target.closest("input[type='checkbox']");
+                if (checkbox !== null) toggleTodo(Number(checkbox.dataset.id));
+            });
+            clearCompleted.addEventListener("click", clearCompletedTodos);
+            for (const button of filterButtons) {
+                button.addEventListener("click", () =>
+                    setFilter(button.dataset.filter),
+                );
+            }
+
+            render();
+        </script>
+    </body>
+</html>

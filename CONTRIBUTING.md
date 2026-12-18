@@ -1,67 +1,58 @@
 # Contributing
 
-First off, thank you for considering contributing to EBEXJS 🤗
+Thank you for considering a contribution to EBEXJS.
 
-## Where do I go from here?
+## Issues first
 
-If you've noticed a bug or have a feature request - please check whether the same issue already exists in the [list of issues](https://github.com/persevie/ebexjs/issues). If you don't find the issue there, [create a new one](https://github.com/persevie/ebexjs/issues/new/choose)!
-It's generally best if you get confirmation of your bug or approval for your feature request this way before starting to code.
+Check the [issues](https://github.com/persevie/ebexjs/issues) before you
+start, and [open one](https://github.com/persevie/ebexjs/issues/new/choose) if
+your bug or feature is not there. Agree on the change in the issue before
+writing code. Questions and ideas go to
+[Discussions](https://github.com/persevie/ebexjs/discussions).
 
-The issue tracker is only for bugs and feature requests.
+## Setup
 
-If you have general questions about EBEXJS, or if you want to discuss the project and get involved in its future, we invite you to [Discussions](https://github.com/persevie/ebexjs/discussions).
+You need Node.js 22.12 or newer (CI uses 22.22.0 and 24.19.0) and the pnpm
+version pinned in `package.json`.
 
-## Fork & create a branch
-
-If this is something you think you can fix, then [fork EBEXJS](https://github.com/persevie/ebexjs/fork) and create
-a branch with a descriptive name.
-
-A good branch name would be (where issue #123 is the ticket you're working on):
-
-```sh
-git checkout -b 123-<branch-name>
+```bash
+pnpm install
+pnpm test
 ```
 
-## Get the style and quality right
+| Command | What it does |
+| --- | --- |
+| `pnpm build` | Builds `packages/ebexjs`: minified ESM and CommonJS, source maps, declarations |
+| `pnpm test` | Builds, then runs unit, delivery, type, package and StatemanJS integration tests |
+| `pnpm typecheck` | Type-checks the source and the TypeScript tests |
+| `pnpm lint`, `pnpm format:check` | ESLint and Prettier |
+| `pnpm test:benchmark` | Tests of the benchmark tools |
+| `pnpm bench` | Compares the build with a minimal reference and checks the performance budgets. Ordinary background use is fine; stop builds and other heavy jobs first |
+| `pnpm bench:calibrate` | Recalibrates the budgets on this machine; only after a change to the benchmark or the runtime, in its own commit. If it reports too much noise, run it again |
+| `pnpm release:check` | Rehearses a release of the committed `HEAD` in a clean clone: all checks, `npm pack`, both examples installed from the archive; evidence in `packages/release` |
 
-Your code should follow the same conventions and pass the same code quality checks as the rest of the project.
+## Making a change
 
-## Sending a Pull Request
+The tests in `test/` define the behaviour, and the [README](README.md)
+describes it. A change to behaviour starts with a test that shows it and
+updates the README. Its samples run in `pnpm test`.
 
-1. Add the main repository for the `EBEXJS` library as a remote repository with the name `upstream`.
-2. Install dependencies for development.
-3. Fetch the latest changes.
-4. Make changes.
-5. Record the changes according to [conventional rules](#commit-rules).
-6. Fetch the latest changes.
-7. Send the changes to GitHub.
-8. Send a Pull Request.
-9. Link the Pull Request and issue with keyword] in the comment. Example: `feat #8`
+1. Fork the repository and create a branch named after the issue, for example
+   `123-short-name`.
+2. Make the change with tests. Keep it small and focused.
+3. Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm format:check`.
+   For changes to the dispatch code, run `pnpm bench` as well and include its
+   verdict in the pull request.
+4. Open a pull request that links the issue, for example `fix #123`.
 
-## Commit rules
+## Commit messages
 
-Record the changes made by making comments in accordance with [Conventional Commits](https://conventionalcommits.org).
+Use [Conventional Commits](https://conventionalcommits.org):
 
-```
+```text
 <type>(optional scope): <description>
 ```
 
-### Allowed `<type>`
-
--   **chore** - maintain
--   **ci** - ci configuration
--   **feat** - new feature
--   **fix** - bug fix
--   **docs** - documentation
--   **style** - formatting, missing semi colons, …
--   **test** - when adding missing tests
--   **perf** - performance improvements
--   **revert** - rollback changes
--   **refactor** - reorganization without breaking changes and new features
-
-### Style for `<description>`
-
--   only English language
--   use imperative, present tense: `change` not `changed` nor `changes`
--   no dot (`.`) at the end
--   use lowercase commit message
+Types: `feat`, `fix`, `perf`, `refactor`, `test`, `docs`, `style`, `ci`,
+`chore`, `revert`. Write the description in English, in the imperative mood,
+in lowercase and without a final period.
